@@ -1,0 +1,1991 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no">
+    <title>Mero Patro</title>
+
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Mero Patro">
+    <link rel="apple-touch-icon" href="applogo.PNG">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#2e9e5b">
+
+    <style>
+        :root {
+            --bg-outer: #eef2f5;
+            --bg-app: #ffffff;
+            --bg-card: #f8fafc;
+            --bg-input: #ffffff;
+            --cell-bg: #fafbfc;
+            --cell-border: #e6ebf1;
+            --text-main: #1f2937;
+            --text-muted: #7c8798;
+            --border-subtle: #e5e7eb;
+            --accent: #2e9e5b;
+            --accent-soft: #eefaf2;
+            --accent-text: #1f7a44;
+            --select-border: #d97706;
+            --select-bg: #fef3c7;
+            --select-ring: rgba(217, 119, 6, 0.25);
+            --select-text: #b45309;
+            --holiday-red: #e55347;
+            --dot-default: #4b5563;
+            --shadow-app: 0 4px 20px rgba(0, 0, 0, 0.06);
+        }
+
+        /* UI Themes */
+        [data-theme="dark"] {
+            --bg-outer: #0b0f17;
+            --bg-app: #131926;
+            --bg-card: #1c2436;
+            --bg-input: #131926;
+            --cell-bg: #182030;
+            --cell-border: #263147;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border-subtle: #273248;
+            --accent: #34d399;
+            --accent-soft: rgba(52, 211, 153, 0.14);
+            --accent-text: #6ee7b7;
+            --select-border: #fbbf24;
+            --select-bg: rgba(251, 191, 36, 0.18);
+            --select-ring: rgba(251, 191, 36, 0.28);
+            --select-text: #fcd34d;
+            --holiday-red: #f87171;
+            --dot-default: #94a3b8;
+            --shadow-app: 0 4px 24px rgba(0, 0, 0, 0.45);
+        }
+
+        [data-theme="indigo"] {
+            --bg-outer: #eef0f8;
+            --bg-app: #ffffff;
+            --bg-card: #f6f7fc;
+            --bg-input: #ffffff;
+            --cell-bg: #f9faff;
+            --cell-border: #e3e7f5;
+            --text-main: #1e1b4b;
+            --text-muted: #6b7280;
+            --border-subtle: #e2e8f0;
+            --accent: #4A25E1;
+            --accent-soft: #f0ecff;
+            --accent-text: #4A25E1;
+            --select-border: #d97706;
+            --select-bg: #fef3c7;
+            --select-ring: rgba(217, 119, 6, 0.25);
+            --select-text: #b45309;
+            --holiday-red: #e11d48;
+            --dot-default: #4A25E1;
+        }
+
+        [data-theme="emerald"] {
+            --bg-outer: #e8f3ee;
+            --bg-app: #ffffff;
+            --bg-card: #f2f9f5;
+            --bg-input: #ffffff;
+            --cell-bg: #f6fbf8;
+            --cell-border: #dcece3;
+            --text-main: #143626;
+            --text-muted: #5c7a6b;
+            --border-subtle: #d8ebe1;
+            --accent: #0d9488;
+            --accent-soft: #e6f7f5;
+            --accent-text: #0f766e;
+            --select-border: #d97706;
+            --select-bg: #fef3c7;
+            --select-ring: rgba(217, 119, 6, 0.25);
+            --select-text: #b45309;
+            --holiday-red: #e05246;
+            --dot-default: #0d9488;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-outer);
+            color: var(--text-main);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            -webkit-text-size-adjust: 100%;
+            overscroll-behavior-y: contain;
+            transition: background-color 0.25s, color 0.25s;
+        }
+
+        .app-container {
+            max-width: 480px;
+            margin: 0 auto;
+            background: var(--bg-app);
+            min-height: 100vh;
+            box-shadow: var(--shadow-app);
+            padding-bottom: 36px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Top Header */
+        .top-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 14px 14px 12px 14px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .logo {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            object-fit: cover;
+            border: 1px solid var(--border-subtle);
+            flex-shrink: 0;
+        }
+
+        .today-info {
+            text-align: left;
+            min-width: 0;
+        }
+
+        .today-date {
+            color: var(--accent-text);
+            font-size: 0.98rem;
+            font-weight: 700;
+            margin: 0;
+            line-height: 1.25;
+        }
+
+        .today-eng {
+            color: var(--text-muted);
+            font-size: 0.78rem;
+            margin-top: 2px;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        /* Edit Mode Checkmark Toggle Button */
+        .btn-edit-toggle {
+            height: 36px;
+            padding: 0 10px;
+            border-radius: 9px;
+            border: 1.5px solid var(--border-subtle);
+            background: var(--bg-card);
+            color: var(--text-main);
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.15s ease;
+        }
+
+        .btn-edit-toggle .check-box {
+            width: 16px;
+            height: 16px;
+            border-radius: 4px;
+            border: 1.5px solid var(--text-muted);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.72rem;
+            color: transparent;
+            background: var(--bg-app);
+            transition: all 0.15s ease;
+        }
+
+        .btn-edit-toggle.active {
+            border-color: var(--accent);
+            background: var(--accent-soft);
+            color: var(--accent-text);
+        }
+
+        .btn-edit-toggle.active .check-box {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #ffffff;
+        }
+
+        .btn-settings {
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            border: 1px solid var(--border-subtle);
+            background: var(--bg-card);
+            color: var(--text-main);
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .btn-settings:active, .btn-edit-toggle:active {
+            transform: scale(0.95);
+        }
+
+        /* Month Navigation */
+        .month-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 14px 8px 14px;
+        }
+
+        .btn-nav {
+            padding: 7px 12px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 8px;
+            cursor: pointer;
+            color: var(--text-main);
+            font-weight: 600;
+            font-size: 0.82rem;
+        }
+
+        .btn-nav:active {
+            opacity: 0.75;
+        }
+
+        .month-title {
+            text-align: center;
+        }
+
+        .month-title h2 {
+            margin: 0;
+            font-size: 1.15rem;
+            color: var(--text-main);
+        }
+
+        .month-title span {
+            font-size: 0.76rem;
+            color: var(--text-muted);
+        }
+
+        /* Separated Date Boxes with Top Nepali & Bottom English Edges */
+        .calendar-wrapper {
+            padding: 4px 10px 8px 10px;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 5px;
+        }
+
+        .day-name {
+            text-align: center;
+            padding: 6px 0 4px 0;
+            font-weight: 700;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        .day-name.holiday {
+            color: var(--holiday-red);
+        }
+
+        .date-cell {
+            height: 62px;
+            border-radius: 10px;
+            background-color: var(--cell-bg);
+            border: 1px solid var(--cell-border);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            padding: 5px 2px 5px 2px;
+            position: relative;
+            cursor: pointer;
+            transition: background-color 0.15s, border-color 0.15s, box-shadow 0.15s, transform 0.1s;
+        }
+
+        .date-cell:active {
+            transform: scale(0.96);
+        }
+
+        /* Today Date Highlight (Distinct Accent Green/Indigo) */
+        .date-cell.today-cell {
+            border: 2px solid var(--accent);
+            background-color: var(--accent-soft);
+        }
+
+        /* Selected Event/Date Highlight (Distinct Warm Amber/Gold so it never clashes with Today) */
+        .date-cell.selected-cell {
+            border: 2px solid var(--select-border);
+            background-color: var(--select-bg);
+            box-shadow: 0 0 0 2px var(--select-ring);
+        }
+
+        /* If Today itself is selected, keep Today's green fill with Amber selection ring */
+        .date-cell.today-cell.selected-cell {
+            background-color: var(--accent-soft);
+            border: 2px solid var(--select-border);
+            box-shadow: 0 0 0 2px var(--select-ring);
+        }
+
+        .date-cell.other-month {
+            opacity: 0.36;
+        }
+
+        /* Top-edge Nepali Date */
+        .nep-date {
+            font-size: 1.18rem;
+            font-weight: 700;
+            color: var(--text-main);
+            line-height: 1.05;
+            margin-top: 1px;
+        }
+
+        .nep-date.holiday {
+            color: var(--holiday-red);
+        }
+
+        /* Bottom-edge English Date + Event Dot */
+        .eng-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            line-height: 1;
+            margin-bottom: 1px;
+        }
+
+        .event-dot {
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background-color: var(--dot-default);
+            display: inline-block;
+            flex-shrink: 0;
+        }
+
+        .event-dot.holiday-dot {
+            background-color: var(--holiday-red);
+        }
+
+        .eng-date {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        /* Selected Date Info Banner (Matches Selected Amber Highlight) */
+        .date-info-banner {
+            display: none;
+            margin: 8px 12px 2px 12px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            background: var(--select-bg);
+            border: 1.5px solid var(--select-border);
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            animation: slideDown 0.18s ease;
+        }
+
+        .date-info-banner.visible {
+            display: flex;
+        }
+
+        .banner-details {
+            font-size: 0.84rem;
+            line-height: 1.35;
+        }
+
+        .banner-bs {
+            font-weight: 700;
+            color: var(--select-text);
+            display: block;
+        }
+
+        .banner-ad {
+            font-size: 0.76rem;
+            color: var(--text-main);
+            display: block;
+        }
+
+        .btn-close-banner {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1rem;
+            cursor: pointer;
+            padding: 2px 6px;
+        }
+
+        /* Events Section Below Calendar */
+        .events-section {
+            margin: 12px 12px 0 12px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .events-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            gap: 6px;
+        }
+
+        .events-header h3 {
+            margin: 0;
+            font-size: 0.94rem;
+            color: var(--text-main);
+        }
+
+        .swipe-hint {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            text-align: right;
+        }
+
+        .edit-mode-on .swipe-hint {
+            color: var(--accent-text);
+            font-weight: 600;
+        }
+
+        .events-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        /* Right Swipe to Delete Card (Active only in Edit Mode) */
+        .swipe-wrapper {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            background-color: transparent;
+        }
+
+        .edit-mode-on .swipe-wrapper {
+            background-color: #ef4444;
+        }
+
+        .swipe-delete-bg {
+            position: absolute;
+            inset: 0;
+            display: none;
+            align-items: center;
+            justify-content: flex-start;
+            padding-left: 16px;
+            color: #ffffff;
+            font-size: 0.82rem;
+            font-weight: 700;
+            gap: 6px;
+            pointer-events: none;
+        }
+
+        .edit-mode-on .swipe-delete-bg {
+            display: flex;
+        }
+
+        .event-card {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-left: 4px solid var(--accent);
+            border-radius: 10px;
+            padding: 10px 11px;
+            touch-action: pan-y;
+            user-select: none;
+            cursor: pointer;
+            will-change: transform;
+            transition: border-color 0.15s, background-color 0.15s;
+        }
+
+        .event-card.holiday-card {
+            border-left-color: var(--holiday-red);
+        }
+
+        .event-card.active-event-card {
+            border-color: var(--select-border);
+            background-color: var(--select-bg);
+        }
+
+        .event-date-badge {
+            min-width: 82px;
+            padding-right: 8px;
+            border-right: 1px solid var(--border-subtle);
+            flex-shrink: 0;
+        }
+
+        .event-nep-day {
+            font-weight: 700;
+            font-size: 0.88rem;
+            color: var(--text-main);
+            display: block;
+        }
+
+        .event-sub-date {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            display: block;
+            margin-top: 2px;
+        }
+
+        .event-title {
+            flex: 1;
+            padding-left: 4px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-main);
+            word-break: break-word;
+        }
+
+        .holiday-card .event-title {
+            color: var(--holiday-red);
+        }
+
+        /* Remaining Days Pill on Side of Event */
+        .event-right-meta {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .days-left-badge {
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 4px 8px;
+            border-radius: 999px;
+            background: var(--accent-soft);
+            color: var(--accent-text);
+            white-space: nowrap;
+        }
+
+        .days-left-badge.today-badge {
+            background: var(--accent);
+            color: #ffffff;
+        }
+
+        .days-left-badge.past-badge {
+            background: var(--bg-app);
+            color: var(--text-muted);
+            border: 1px solid var(--border-subtle);
+            font-weight: 500;
+        }
+
+        .edit-pencil-hint {
+            font-size: 0.85rem;
+            color: var(--accent-text);
+            display: none;
+        }
+
+        .edit-mode-on .edit-pencil-hint {
+            display: inline-block;
+        }
+
+        .no-events {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.84rem;
+            padding: 16px 8px;
+            background: var(--bg-card);
+            border-radius: 10px;
+            border: 1px dashed var(--border-subtle);
+        }
+
+        /* Plus Button Below Events List */
+        .add-trigger-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 14px;
+        }
+
+        .btn-plus-circle {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background: var(--accent);
+            color: #ffffff;
+            border: none;
+            font-size: 1.65rem;
+            line-height: 1;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+            transition: transform 0.2s, background-color 0.2s;
+        }
+
+        .btn-plus-circle:active {
+            transform: scale(0.92);
+        }
+
+        .btn-plus-circle.open {
+            transform: rotate(45deg);
+            background: var(--holiday-red);
+        }
+
+        /* Hidden Add Your Event Panel */
+        .add-event-panel {
+            display: none;
+            margin-top: 14px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 14px;
+            animation: slideDown 0.2s ease;
+        }
+
+        .add-event-panel.visible {
+            display: block;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .panel-title {
+            margin: 0 0 10px 0;
+            font-size: 0.98rem;
+            font-weight: 700;
+            color: var(--accent-text);
+            text-align: center;
+        }
+
+        .mode-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            background: var(--bg-app);
+            padding: 4px;
+            border-radius: 8px;
+            border: 1px solid var(--border-subtle);
+            margin-bottom: 12px;
+        }
+
+        .mode-tab {
+            padding: 7px 6px;
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            font-weight: 700;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .mode-tab.active {
+            background: var(--accent);
+            color: #ffffff;
+        }
+
+        .form-group {
+            margin-bottom: 10px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 9px 10px;
+            border: 1px solid var(--border-subtle);
+            border-radius: 8px;
+            background: var(--bg-input);
+            color: var(--text-main);
+            font-size: 16px;
+        }
+
+        .tithi-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            max-height: 112px;
+            overflow-y: auto;
+            padding: 4px 0;
+        }
+
+        .tithi-chip {
+            padding: 4px 9px;
+            border-radius: 14px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            border: 1px solid var(--border-subtle);
+            background: var(--bg-input);
+            color: var(--text-main);
+            cursor: pointer;
+        }
+
+        .tithi-chip.selected {
+            background: var(--accent);
+            color: #ffffff;
+            border-color: var(--accent);
+        }
+
+        .bulk-preview {
+            font-size: 0.76rem;
+            color: var(--accent-text);
+            background: var(--accent-soft);
+            padding: 7px 9px;
+            border-radius: 7px;
+            margin-top: 6px;
+            min-height: 28px;
+            line-height: 1.4;
+        }
+
+        .btn-save-event {
+            width: 100%;
+            padding: 10px;
+            background: var(--accent);
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.92rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 4px;
+        }
+
+        /* Export Section */
+        .action-section {
+            padding: 18px 12px 4px 12px;
+            text-align: center;
+        }
+
+        .btn-export {
+            background: var(--bg-card);
+            color: var(--text-main);
+            border: 1px solid var(--border-subtle);
+            padding: 10px 16px;
+            font-size: 0.9rem;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 700;
+            width: 100%;
+        }
+
+        .help-text {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 6px;
+            display: block;
+        }
+
+        /* Settings Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 100;
+            align-items: flex-end;
+            justify-content: center;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
+        .modal-sheet {
+            width: 100%;
+            max-width: 480px;
+            max-height: 86vh;
+            overflow-y: auto;
+            background: var(--bg-app);
+            color: var(--text-main);
+            border-radius: 18px 18px 0 0;
+            padding: 18px 16px 26px 16px;
+            box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-subtle);
+            margin-bottom: 14px;
+        }
+
+        .modal-header h3 {
+            margin: 0;
+            font-size: 1.05rem;
+        }
+
+        .btn-close-modal {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-main);
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        .setting-block {
+            margin-bottom: 16px;
+        }
+
+        .setting-block h4 {
+            margin: 0 0 8px 0;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+        }
+
+        .option-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .option-btn {
+            padding: 9px 10px;
+            border-radius: 9px;
+            border: 1.5px solid var(--border-subtle);
+            background: var(--bg-card);
+            color: var(--text-main);
+            font-size: 0.84rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .option-btn.active {
+            border-color: var(--accent);
+            background: var(--accent-soft);
+            color: var(--accent-text);
+        }
+
+        .guide-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 10px;
+            padding: 12px;
+            font-size: 0.82rem;
+            line-height: 1.55;
+            color: var(--text-main);
+        }
+
+        .guide-box ul {
+            margin: 6px 0 0 0;
+            padding-left: 18px;
+        }
+
+        .guide-box li {
+            margin-bottom: 6px;
+        }
+
+        /* Undo Toast */
+        .undo-toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #1f2937;
+            color: #ffffff;
+            padding: 10px 16px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.85rem;
+            z-index: 200;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+            transition: transform 0.25s ease;
+        }
+
+        .undo-toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .btn-undo {
+            background: var(--accent);
+            color: #ffffff;
+            border: none;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container" id="appRoot">
+    <!-- Header -->
+    <div class="top-header">
+        <div class="header-left">
+            <img src="https://via.placeholder.com/45/2e9e5b/FFFFFF?text=MP" alt="App Logo" class="logo" onerror="this.src='https://via.placeholder.com/45/2e9e5b/FFFFFF?text=MP'">
+            <div class="today-info">
+                <h1 class="today-date" id="topTodayBS">--</h1>
+                <div class="today-eng" id="topTodayAD">--</div>
+            </div>
+        </div>
+        <div class="header-actions">
+            <button class="btn-edit-toggle" id="btnEditToggle" onclick="toggleEditMode()" title="Edit Mode">
+                <span class="check-box" id="editCheckBox">✓</span>
+                <span id="editToggleLabel">Edit</span>
+            </button>
+            <button class="btn-settings" onclick="openSettings()" title="Settings">⚙️</button>
+        </div>
+    </div>
+
+    <!-- Month Navigation -->
+    <div class="month-nav">
+        <button class="btn-nav" id="btnPrevMonth" onclick="changeMonth(-1)">« अघिल्लो</button>
+        <div class="month-title">
+            <h2 id="monthTitle">--</h2>
+            <span id="monthEngTitle">--</span>
+        </div>
+        <button class="btn-nav" id="btnNextMonth" onclick="changeMonth(1)">अर्को »</button>
+    </div>
+
+    <!-- Calendar Grid -->
+    <div class="calendar-wrapper" id="calendarWrapper">
+        <div class="calendar-grid" id="calendarGrid"></div>
+    </div>
+
+    <!-- Selected Event/Date Banner -->
+    <div class="date-info-banner" id="dateInfoBanner">
+        <div class="banner-details">
+            <span class="banner-bs" id="bannerBsText">--</span>
+            <span class="banner-ad" id="bannerAdText">--</span>
+        </div>
+        <button class="btn-close-banner" onclick="closeDateBanner()">✕</button>
+    </div>
+
+    <!-- Events Section Below Calendar -->
+    <div class="events-section">
+        <div class="events-header">
+            <h3 id="eventsSectionTitle">यस महिनाका तिथि तथा इभेन्टहरू</h3>
+            <span class="swipe-hint" id="swipeHintText">मिति हेर्न ट्याप गर्नुहोस्</span>
+        </div>
+
+        <div class="events-list" id="eventsList"></div>
+
+        <!-- Hidden by default: + Icon Trigger -->
+        <div class="add-trigger-wrap">
+            <button class="btn-plus-circle" id="btnToggleAdd" onclick="toggleAddPanel()" title="Add Your Event">+</button>
+        </div>
+
+        <!-- Add Your Event Form Panel -->
+        <div class="add-event-panel" id="addEventPanel">
+            <h4 class="panel-title" id="addPanelTitle">Add Your Event</h4>
+
+            <div class="mode-tabs">
+                <button class="mode-tab active" id="tabSingle" onclick="switchAddMode('single')">एकल इभेन्ट</button>
+                <button class="mode-tab" id="tabBulk" onclick="switchAddMode('bulk')">मासिक तिथि (1/15)</button>
+            </div>
+
+            <!-- Mode 1: Single Date Event -->
+            <div id="singleModeBox">
+                <div class="form-group">
+                    <label class="form-label" id="lblSelectDate">गते छान्नुहोस्</label>
+                    <select id="eventDaySelect" class="form-control"></select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" id="lblQuickTithi">तिथि वा पर्व छान्नुहोस् (वैकल्पिक)</label>
+                    <div class="tithi-chips" id="singleTithiChips"></div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" id="lblEventName">इभेन्ट वा तिथिको नाम</label>
+                    <input type="text" id="singleEventInput" class="form-control" placeholder="जस्तै: एकादशी, पूर्णिमा, जन्मदिन...">
+                </div>
+                <button class="btn-save-event" id="btnSaveSingle" onclick="saveSingleEvent()">सेभ गर्नुहोस्</button>
+            </div>
+
+            <!-- Mode 2: Bulk Monthly Tithi (1/15 format) -->
+            <div id="bulkModeBox" style="display: none;">
+                <div class="form-group">
+                    <label class="form-label" id="lblBulkYear">वर्ष छान्नुहोस् (BS Year)</label>
+                    <select id="bulkYearSelect" class="form-control" onchange="updateBulkPreview()"></select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" id="lblBulkTithi">तिथि छान्नुहोस् (सबै तिथिहरू)</label>
+                    <div class="tithi-chips" id="bulkTithiChips"></div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" id="lblBulkCustom">वा आफैं तिथि लेख्नुहोस्</label>
+                    <input type="text" id="bulkTithiName" class="form-control" value="पूर्णिमा" oninput="updateBulkPreview()" placeholder="तिथिको नाम...">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" id="lblBulkDates">महिना/गते हाल्नुहोस् (उदाहरण: 1/15, 2/14, 8/12)</label>
+                    <input type="text" id="bulkDatesInput" class="form-control" oninput="updateBulkPreview()" placeholder="1/15, 2/14, 3/15, 4/14...">
+                    <div class="bulk-preview" id="bulkPreview">उदाहरण: 1/15 भन्नाले वैशाख १५ गते</div>
+                </div>
+                <button class="btn-save-event" id="btnSaveBulk" onclick="saveBulkTithi()">सबै महिनामा सेभ गर्नुहोस्</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Export Code Button -->
+    <div class="action-section">
+        <button class="btn-export" id="btnExportCode" onclick="downloadUpdatedCode()">💾 Save &amp; Get Code</button>
+        <span class="help-text" id="exportHelpText">तिथि परिवर्तन गरेपछि यो बटन थिचेर सेभ भएको कोड फाइल डाउनलोड गर्नुहोस्।</span>
+    </div>
+</div>
+
+<!-- Settings Modal -->
+<div class="modal-overlay" id="settingsModal" onclick="if(event.target===this) closeSettings()">
+    <div class="modal-sheet">
+        <div class="modal-header">
+            <h3 id="settingsTitle">⚙️ सेटिङ र प्रयोग गाइड</h3>
+            <button class="btn-close-modal" onclick="closeSettings()">✕</button>
+        </div>
+
+        <!-- Language Switcher -->
+        <div class="setting-block">
+            <h4 id="lblLangSetting">भाषा छान्नुहोस् (Language)</h4>
+            <div class="option-grid">
+                <button class="option-btn" id="langNeBtn" onclick="setLanguage('ne')">नेपाली (Nepali)</button>
+                <button class="option-btn" id="langEnBtn" onclick="setLanguage('en')">English</button>
+            </div>
+        </div>
+
+        <!-- Theme Switcher -->
+        <div class="setting-block">
+            <h4 id="lblThemeSetting">UI थिम छान्नुहोस् (Theme)</h4>
+            <div class="option-grid">
+                <button class="option-btn" id="themeLightBtn" onclick="setTheme('light')">☀️ सफा लाइट (Light)</button>
+                <button class="option-btn" id="themeDarkBtn" onclick="setTheme('dark')">🌙 डार्क मोड (Dark)</button>
+                <button class="option-btn" id="themeEmeraldBtn" onclick="setTheme('emerald')">🌿 हरियो (Emerald)</button>
+                <button class="option-btn" id="themeIndigoBtn" onclick="setTheme('indigo')">💎 नीलो (Indigo)</button>
+            </div>
+        </div>
+
+        <!-- How to Use Guide -->
+        <div class="setting-block">
+            <h4 id="lblGuideSetting">कसरी चलाउने? (How to Use)</h4>
+            <div class="guide-box" id="guideContent"></div>
+        </div>
+    </div>
+</div>
+
+<!-- Undo Toast -->
+<div class="undo-toast" id="undoToast">
+    <span id="undoMsg">इभेन्ट हटाइयो</span>
+    <button class="btn-undo" id="btnUndo" onclick="undoDelete()">फिर्ता (Undo)</button>
+</div>
+
+<script>
+    // Prevent pinch-zoom & double-tap zoom across iOS & Android
+    document.addEventListener('gesturestart', function(e) { e.preventDefault(); }, { passive: false });
+    document.addEventListener('gesturechange', function(e) { e.preventDefault(); }, { passive: false });
+    document.addEventListener('gestureend', function(e) { e.preventDefault(); }, { passive: false });
+    document.addEventListener('touchmove', function(e) {
+        if (e.touches && e.touches.length > 1) {
+            e.preventDefault();
+        }
+    }, { passive: false });
+
+    let lastTouchEndTime = 0;
+    document.addEventListener('touchend', function(e) {
+        const now = Date.now();
+        const tag = e.target ? e.target.tagName : '';
+        if (now - lastTouchEndTime <= 300 && tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'SELECT') {
+            e.preventDefault();
+            if (e.target && typeof e.target.click === 'function') {
+                e.target.click();
+            }
+        }
+        lastTouchEndTime = now;
+    }, { passive: false });
+
+    const monthNamesNe = ["वैशाख", "जेठ", "असार", "साउन", "भदौ", "असोज", "कात्तिक", "मंसिर", "पुष", "माघ", "फागुन", "चैत"];
+    const monthNamesEn = ["Baisakh", "Jestha", "Ashadh", "Shrawan", "Bhadra", "Ashwin", "Kartik", "Mangsir", "Poush", "Magh", "Falgun", "Chaitra"];
+    const engMonthNames = ["Apr/May", "May/Jun", "Jun/Jul", "Jul/Aug", "Aug/Sep", "Sep/Oct", "Oct/Nov", "Nov/Dec", "Dec/Jan", "Jan/Feb", "Feb/Mar", "Mar/Apr"];
+
+    const shortDayNamesNe = ["आइत", "सोम", "मंगल", "बुध", "बिही", "शुक्र", "शनि"];
+    const shortDayNamesEn = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+    const fullDayNamesNe = ["आइतबार", "सोमबार", "मंगलबार", "बुधबार", "बिहीबार", "शुक्रबार", "शनिबार"];
+    const fullDayNamesEn = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+    const nepaliNums = ['०','१','२','३','४','५','६','७','८','९'];
+
+    const allTithisList = [
+        { ne: "एकादशी", en: "Ekadashi" },
+        { ne: "पूर्णिमा", en: "Purnima" },
+        { ne: "औंसी", en: "Aaunsi" },
+        { ne: "प्रतिपदा", en: "Pratipada" },
+        { ne: "द्वितीया", en: "Dwitiya" },
+        { ne: "तृतीया", en: "Tritiya" },
+        { ne: "चतुर्थी", en: "Chaturthi" },
+        { ne: "पञ्चमी", en: "Panchami" },
+        { ne: "षष्ठी", en: "Shashthi" },
+        { ne: "सप्तमी", en: "Saptami" },
+        { ne: "अष्टमी", en: "Ashtami" },
+        { ne: "नवमी", en: "Navami" },
+        { ne: "दशमी", en: "Dashami" },
+        { ne: "द्वादशी", en: "Dwadashi" },
+        { ne: "त्रयोदशी", en: "Trayodashi" },
+        { ne: "चतुर्दशी", en: "Chaturdashi" },
+        { ne: "संक्रान्ति", en: "Sankranti" }
+    ];
+
+    const calendarData = {
+        2082: { days: [31, 31, 31, 32, 31, 31, 30, 29, 30, 29, 30, 30] },
+        2083: { days: [31, 31, 32, 31, 31, 30, 30, 29, 30, 29, 30, 30] },
+        2084: { days: [31, 31, 31, 32, 31, 31, 30, 29, 30, 29, 30, 30] },
+        2085: { days: [31, 31, 32, 31, 31, 30, 30, 29, 30, 29, 30, 30] }
+    };
+
+    const anchorYear = 2083, anchorMonth = 7, anchorStartDay = 2; // मंसिर १ = मंगलबार
+
+    let todayY, todayM, todayD;
+    let currentYear, currentMonth;
+    let selectedDay = null;
+    let editingKey = null;
+    let isEditMode = false;
+    let addMode = 'single';
+    let lastCheckedDate = null;
+    let lastDeletedBackup = null;
+    let undoTimeout = null;
+
+    let appSettings = {
+        lang: localStorage.getItem('patro_lang') || 'ne',
+        theme: localStorage.getItem('patro_theme') || 'light'
+    };
+
+    /* DATA_START */
+    let tithiData = {
+        "2083-7-4": "Ekadashi",
+        "2083-7-15": "Ashtami",
+        "2083-7-18": "Ekadashi",
+        "2083-8-5": "Ekadashi",
+        "2083-8-19": "Ekadashi",
+        "2083-9-4": "Ekadashi",
+        "2083-9-19": "Ekadashi",
+        "2083-10-5": "Ekadashi",
+        "2083-10-19": "Ekadashi",
+        "2083-11-19": "Ekadashi",
+        "2083-11-4": "Ekadashi"
+    };
+    /* DATA_END */
+
+    let localData = localStorage.getItem('myTithiData');
+    if (localData) {
+        tithiData = { ...tithiData, ...JSON.parse(localData) };
+    }
+
+    function escapeHTML(str) {
+        return str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[m]);
+    }
+
+    function formatNum(num) {
+        if (appSettings.lang === 'en') return num.toString();
+        return num.toString().split('').map(n => nepaliNums[n] !== undefined ? nepaliNums[n] : n).join('');
+    }
+
+    function normalizeDigits(str) {
+        return str.replace(/[०-९]/g, d => nepaliNums.indexOf(d));
+    }
+
+    function getMonthName(m) {
+        return appSettings.lang === 'en' ? monthNamesEn[m] : monthNamesNe[m];
+    }
+
+    function getFullDayName(idx) {
+        return appSettings.lang === 'en' ? fullDayNamesEn[idx] : fullDayNamesNe[idx];
+    }
+
+    function isHolidayTitle(title) {
+        const lower = title.toLowerCase();
+        return lower.includes('ekadashi') || lower.includes('एकादशी') ||
+               lower.includes('purnima') || lower.includes('पूर्णिमा') ||
+               lower.includes('aaunsi') || lower.includes('औंसी');
+    }
+
+    function updateTodayDate() {
+        const now = new Date();
+        lastCheckedDate = now.getDate();
+
+        const options = { month: 'long', day: 'numeric', year: 'numeric' };
+        const engDateStr = now.toLocaleDateString('en-US', options);
+        const todayBarName = getFullDayName(now.getDay());
+
+        const todayAD = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        const anchorAD = new Date(2026, 10, 17);
+        let diffDays = Math.round((todayAD - anchorAD) / (1000 * 60 * 60 * 24));
+
+        let curY = 2083, curM = 7, curD = 1;
+        if (diffDays >= 0) {
+            while (diffDays > 0) {
+                let daysInM = calendarData[curY] ? calendarData[curY].days[curM] : 30;
+                let rem = daysInM - curD + 1;
+                if (diffDays >= rem) {
+                    diffDays -= rem;
+                    curD = 1;
+                    curM++;
+                    if (curM > 11) { curM = 0; curY++; }
+                } else {
+                    curD += diffDays;
+                    diffDays = 0;
+                }
+            }
+        } else {
+            while (diffDays < 0) {
+                if (curD > 1) {
+                    let step = Math.min(-diffDays, curD - 1);
+                    curD -= step;
+                    diffDays += step;
+                } else {
+                    curM--;
+                    if (curM < 0) { curM = 11; curY--; }
+                    curD = calendarData[curY] ? calendarData[curY].days[curM] : 30;
+                    diffDays += 1;
+                }
+            }
+        }
+
+        todayY = curY;
+        todayM = curM;
+        todayD = curD;
+
+        const prefix = appSettings.lang === 'en' ? 'Today:' : 'आजको मिति:';
+        document.getElementById('topTodayBS').innerText = `${prefix} ${getMonthName(todayM)} ${formatNum(todayD)}, ${formatNum(todayY)}, ${todayBarName}`;
+        document.getElementById('topTodayAD').innerText = engDateStr;
+    }
+
+    function getStartDay(targetYear, targetMonth) {
+        let daysDiff = 0;
+        if (targetYear > anchorYear || (targetYear === anchorYear && targetMonth > anchorMonth)) {
+            let y = anchorYear, m = anchorMonth;
+            while (y < targetYear || m < targetMonth) {
+                daysDiff += calendarData[y].days[m]; m++; if (m > 11) { m = 0; y++; }
+            }
+            return (anchorStartDay + daysDiff) % 7;
+        } else {
+            let y = anchorYear, m = anchorMonth;
+            while (y > targetYear || m > targetMonth) {
+                m--; if (m < 0) { m = 11; y--; }
+                daysDiff += calendarData[y].days[m];
+            }
+            return (anchorStartDay - (daysDiff % 7) + 7) % 7;
+        }
+    }
+
+    function getADDateObj(targetYear, targetMonth, targetDay) {
+        let daysDiff = 0;
+        if (targetYear > anchorYear || (targetYear === anchorYear && targetMonth > anchorMonth)) {
+            let y = anchorYear, m = anchorMonth;
+            while (y < targetYear || m < targetMonth) { daysDiff += calendarData[y].days[m]; m++; if (m > 11) { m = 0; y++; } }
+        } else if (targetYear < anchorYear || (targetYear === anchorYear && targetMonth < anchorMonth)) {
+            let y = anchorYear, m = anchorMonth;
+            while (y > targetYear || m > targetMonth) { m--; if (m < 0) { m = 11; y--; } daysDiff -= calendarData[y].days[m]; }
+        }
+        daysDiff += (targetDay - 1);
+        let resultDate = new Date(2026, 10, 17);
+        resultDate.setDate(resultDate.getDate() + daysDiff);
+        return resultDate;
+    }
+
+    function getDaysDifferenceFromToday(targetYear, targetMonth, targetDay) {
+        const todayAD = getADDateObj(todayY, todayM, todayD);
+        const targetAD = getADDateObj(targetYear, targetMonth, targetDay);
+        return Math.round((targetAD - todayAD) / (1000 * 60 * 60 * 24));
+    }
+
+    function formatRemainingDaysBadge(diffDays) {
+        const isEn = appSettings.lang === 'en';
+        if (diffDays === 0) {
+            return { text: isEn ? 'Today' : 'आज', cls: 'today-badge' };
+        } else if (diffDays === 1) {
+            return { text: isEn ? '1 day left' : 'भोलि (१ दिन)', cls: '' };
+        } else if (diffDays > 1) {
+            return { text: isEn ? `${diffDays} days left` : `${formatNum(diffDays)} दिन बाँकी`, cls: '' };
+        } else if (diffDays === -1) {
+            return { text: isEn ? 'Yesterday' : 'हिजो', cls: 'past-badge' };
+        } else {
+            const ago = Math.abs(diffDays);
+            return { text: isEn ? `${ago}d ago` : `${formatNum(ago)} दिन अघि`, cls: 'past-badge' };
+        }
+    }
+
+    function getPrevMonthInfo(year, month) {
+        let pm = month - 1, py = year;
+        if (pm < 0) { pm = 11; py--; }
+        let days = calendarData[py] ? calendarData[py].days[pm] : 30;
+        return { year: py, month: pm, days };
+    }
+
+    function getNextMonthInfo(year, month) {
+        let nm = month + 1, ny = year;
+        if (nm > 11) { nm = 0; ny++; }
+        return { year: ny, month: nm };
+    }
+
+    function renderCalendar(year, month) {
+        if (!calendarData[year]) return;
+
+        document.getElementById('monthTitle').innerText = `${getMonthName(month)}, ${formatNum(year)}`;
+        document.getElementById('monthEngTitle').innerText = engMonthNames[month];
+
+        const totalDays = calendarData[year].days[month];
+        const startDayIndex = getStartDay(year, month);
+        const grid = document.getElementById('calendarGrid');
+        const dayHeaders = appSettings.lang === 'en' ? shortDayNamesEn : shortDayNamesNe;
+
+        let html = dayHeaders.map((name, idx) =>
+            `<div class="day-name ${(idx === 0 || idx === 6) ? 'holiday' : ''}">${name}</div>`
+        ).join('');
+
+        // Previous month trailing overflow cells
+        const prevInfo = getPrevMonthInfo(year, month);
+        for (let i = startDayIndex - 1; i >= 0; i--) {
+            let pd = prevInfo.days - i;
+            let colIdx = (startDayIndex - 1 - i);
+            let isHolidayCol = (colIdx === 0 || colIdx === 6);
+            let adObj = getADDateObj(prevInfo.year, prevInfo.month, pd);
+            let engStr = String(adObj.getDate()).padStart(2, '0');
+            let key = `${prevInfo.year}-${prevInfo.month}-${pd}`;
+            let hasEv = Boolean(tithiData[key]);
+
+            html += `
+                <div class="date-cell other-month" onclick="changeMonth(-1)">
+                    <span class="nep-date ${isHolidayCol ? 'holiday' : ''}">${formatNum(pd)}</span>
+                    <div class="eng-row">
+                        ${hasEv ? `<span class="event-dot ${isHolidayCol ? 'holiday-dot' : ''}"></span>` : ''}
+                        <span class="eng-date">${engStr}</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Current month cells (Nepali near top edge, English near bottom edge)
+        for (let d = 1; d <= totalDays; d++) {
+            const colIdx = (startDayIndex + d - 1) % 7;
+            const isHolidayCol = (colIdx === 0 || colIdx === 6);
+            let adObj = getADDateObj(year, month, d);
+            let engStr = String(adObj.getDate()).padStart(2, '0');
+
+            let isToday = (year === todayY && month === todayM && d === todayD);
+            let isSelected = (selectedDay === d);
+            let cellClass = "date-cell";
+            if (isToday) cellClass += " today-cell";
+            if (isSelected) cellClass += " selected-cell";
+
+            let key = `${year}-${month}-${d}`;
+            let evText = tithiData[key] || "";
+            let hasEv = Boolean(evText);
+            let isSpecialHoliday = isHolidayCol || (hasEv && isHolidayTitle(evText));
+
+            html += `
+                <div class="${cellClass}" onclick="onDateCellClick(${d})">
+                    <span class="nep-date ${isSpecialHoliday ? 'holiday' : ''}">${formatNum(d)}</span>
+                    <div class="eng-row">
+                        ${hasEv ? `<span class="event-dot ${isSpecialHoliday ? 'holiday-dot' : ''}"></span>` : ''}
+                        <span class="eng-date">${engStr}</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Next month leading overflow cells
+        const nextInfo = getNextMonthInfo(year, month);
+        const totalCellsSoFar = startDayIndex + totalDays;
+        const extraCells = totalCellsSoFar % 7 === 0 ? 0 : 7 - (totalCellsSoFar % 7);
+        for (let nd = 1; nd <= extraCells; nd++) {
+            let colIdx = (totalCellsSoFar + nd - 1) % 7;
+            let isHolidayCol = (colIdx === 0 || colIdx === 6);
+            let adObj = getADDateObj(nextInfo.year, nextInfo.month, nd);
+            let engStr = String(adObj.getDate()).padStart(2, '0');
+            let key = `${nextInfo.year}-${nextInfo.month}-${nd}`;
+            let hasEv = Boolean(tithiData[key]);
+
+            html += `
+                <div class="date-cell other-month" onclick="changeMonth(1)">
+                    <span class="nep-date ${isHolidayCol ? 'holiday' : ''}">${formatNum(nd)}</span>
+                    <div class="eng-row">
+                        ${hasEv ? `<span class="event-dot ${isHolidayCol ? 'holiday-dot' : ''}"></span>` : ''}
+                        <span class="eng-date">${engStr}</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        grid.innerHTML = html;
+        renderBottomEvents(year, month);
+    }
+
+    function showDateDetailsBanner(year, month, day) {
+        const adObj = getADDateObj(year, month, day);
+        const barName = getFullDayName(adObj.getDay());
+        const adFormatted = adObj.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+        const key = `${year}-${month}-${day}`;
+        const evTitle = tithiData[key] ? ` • ${tithiData[key]}` : '';
+        const diff = getDaysDifferenceFromToday(year, month, day);
+        const badge = formatRemainingDaysBadge(diff);
+
+        document.getElementById('bannerBsText').innerText = `${getMonthName(month)} ${formatNum(day)}, ${formatNum(year)} (${barName})${evTitle}`;
+        document.getElementById('bannerAdText').innerText = `${adFormatted} — ${badge.text}`;
+        document.getElementById('dateInfoBanner').classList.add('visible');
+    }
+
+    function closeDateBanner() {
+        document.getElementById('dateInfoBanner').classList.remove('visible');
+        selectedDay = null;
+        renderCalendar(currentYear, currentMonth);
+    }
+
+    function onDateCellClick(day) {
+        selectedDay = day;
+        editingKey = null;
+        renderCalendar(currentYear, currentMonth);
+        showDateDetailsBanner(currentYear, currentMonth, day);
+        const daySelect = document.getElementById('eventDaySelect');
+        if (daySelect) daySelect.value = day;
+    }
+
+    // Edit Mode Checkmark Toggle (Controls BOTH Edit & Swipe-Delete)
+    function toggleEditMode() {
+        isEditMode = !isEditMode;
+        if (!isEditMode) {
+            editingKey = null;
+        }
+        const btn = document.getElementById('btnEditToggle');
+        const root = document.getElementById('appRoot');
+        btn.classList.toggle('active', isEditMode);
+        root.classList.toggle('edit-mode-on', isEditMode);
+        updateSwipeHintText();
+    }
+
+    function updateSwipeHintText() {
+        const isEn = appSettings.lang === 'en';
+        const hintEl = document.getElementById('swipeHintText');
+        if (isEditMode) {
+            hintEl.innerText = isEn ? 'Tap to edit • Swipe right to delete →' : 'ट्याप गरी सच्याउनुहोस् • दायाँ स्वाइप गरी हटाउनुहोस् →';
+        } else {
+            hintEl.innerText = isEn ? 'Tap event to view date' : 'मिति हेर्न इभेन्टमा ट्याप गर्नुहोस्';
+        }
+    }
+
+    function renderBottomEvents(year, month) {
+        const totalDays = calendarData[year].days[month];
+        const daySelect = document.getElementById('eventDaySelect');
+        const listContainer = document.getElementById('eventsList');
+
+        const titleSuffix = appSettings.lang === 'en' ? 'Events & Tithis' : 'का तिथि तथा इभेन्टहरू';
+        document.getElementById('eventsSectionTitle').innerText = `${getMonthName(month)} ${titleSuffix}`;
+
+        let prevSelected = selectedDay || (year === todayY && month === todayM ? todayD : 1);
+        if (prevSelected > totalDays) prevSelected = 1;
+
+        let selectHTML = "";
+        for (let d = 1; d <= totalDays; d++) {
+            let adObj = getADDateObj(year, month, d);
+            let engMonthShort = adObj.toLocaleString('en-US', { month: 'short' });
+            let gateLabel = appSettings.lang === 'en' ? '' : ' गते';
+            selectHTML += `<option value="${d}" ${d === prevSelected ? 'selected' : ''}>${formatNum(d)}${gateLabel} (${engMonthShort} ${adObj.getDate()})</option>`;
+        }
+        daySelect.innerHTML = selectHTML;
+
+        let eventsHTML = "";
+        let count = 0;
+        const deleteLabel = appSettings.lang === 'en' ? 'Release to Delete 🗑️' : 'छोड्नुहोस्, डिलिट हुन्छ 🗑️';
+
+        for (let d = 1; d <= totalDays; d++) {
+            let key = `${year}-${month}-${d}`;
+            if (tithiData[key]) {
+                count++;
+                let title = tithiData[key];
+                let holidayClass = isHolidayTitle(title) ? 'holiday-card' : '';
+                let activeCardClass = (selectedDay === d) ? 'active-event-card' : '';
+                let adObj = getADDateObj(year, month, d);
+                let engMonthShort = adObj.toLocaleString('en-US', { month: 'short' });
+                let barName = getFullDayName(adObj.getDay());
+
+                let diffDays = getDaysDifferenceFromToday(year, month, d);
+                let badge = formatRemainingDaysBadge(diffDays);
+
+                eventsHTML += `
+                    <div class="swipe-wrapper" data-day="${d}">
+                        <div class="swipe-delete-bg">${deleteLabel}</div>
+                        <div class="event-card ${holidayClass} ${activeCardClass}" data-day="${d}">
+                            <div class="event-date-badge">
+                                <span class="event-nep-day">${formatNum(d)} ${getMonthName(month)}</span>
+                                <span class="event-sub-date">${barName} • ${engMonthShort} ${adObj.getDate()}</span>
+                            </div>
+                            <div class="event-title">${escapeHTML(title)}</div>
+                            <div class="event-right-meta">
+                                <span class="days-left-badge ${badge.cls}">${badge.text}</span>
+                                <span class="edit-pencil-hint">✎</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        if (count === 0) {
+            const emptyMsg = appSettings.lang === 'en'
+                ? 'No events or tithis for this month. Tap + below to add.'
+                : 'यस महिनामा कुनै तिथि वा इभेन्ट छैन। थप्न तलको + बटन थिच्नुहोस्।';
+            listContainer.innerHTML = `<div class="no-events">${emptyMsg}</div>`;
+        } else {
+            listContainer.innerHTML = eventsHTML;
+            attachSwipeAndClickHandlers();
+        }
+    }
+
+    function handleEventCardTap(day) {
+        if (isEditMode) {
+            openEditForDay(day);
+        } else {
+            selectedDay = day;
+            renderCalendar(currentYear, currentMonth);
+            showDateDetailsBanner(currentYear, currentMonth, day);
+            document.getElementById('calendarWrapper').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+    }
+
+    // Right-Swipe to Delete (ONLY in Edit Mode) + Tap Behavior
+    function attachSwipeAndClickHandlers() {
+        const cards = document.querySelectorAll('.event-card');
+        cards.forEach(card => {
+            let startX = 0;
+            let currentX = 0;
+            let isDragging = false;
+            const day = parseInt(card.getAttribute('data-day'), 10);
+
+            const onStart = (clientX) => {
+                startX = clientX;
+                currentX = 0;
+                isDragging = true;
+                card.style.transition = 'none';
+            };
+
+            const onMove = (clientX) => {
+                if (!isDragging || !isEditMode) return;
+                const diff = clientX - startX;
+                if (diff > 0) {
+                    currentX = diff;
+                    card.style.transform = `translateX(${diff}px)`;
+                }
+            };
+
+            const onEnd = () => {
+                if (!isDragging) return;
+                isDragging = false;
+                const threshold = Math.min(110, card.offsetWidth * 0.35);
+
+                if (isEditMode && currentX >= threshold) {
+                    card.style.transition = 'transform 0.2s ease';
+                    card.style.transform = 'translateX(110%)';
+                    setTimeout(() => performSwipeDelete(day), 180);
+                } else {
+                    card.style.transition = 'transform 0.22s ease';
+                    card.style.transform = 'translateX(0)';
+                    if (Math.abs(currentX) < 8) {
+                        handleEventCardTap(day);
+                    }
+                }
+            };
+
+            card.addEventListener('touchstart', e => onStart(e.touches[0].clientX), { passive: true });
+            card.addEventListener('touchmove', e => onMove(e.touches[0].clientX), { passive: true });
+            card.addEventListener('touchend', onEnd);
+
+            card.addEventListener('mousedown', e => onStart(e.clientX));
+            window.addEventListener('mousemove', e => { if (isDragging) onMove(e.clientX); });
+            window.addEventListener('mouseup', () => { if (isDragging) onEnd(); });
+        });
+    }
+
+    function performSwipeDelete(day) {
+        if (!isEditMode) return;
+        const key = `${currentYear}-${currentMonth}-${day}`;
+        if (!tithiData[key]) return;
+
+        lastDeletedBackup = { key, value: tithiData[key] };
+        delete tithiData[key];
+        if (selectedDay === day) {
+            selectedDay = null;
+            document.getElementById('dateInfoBanner').classList.remove('visible');
+        }
+        localStorage.setItem('myTithiData', JSON.stringify(tithiData));
+        renderCalendar(currentYear, currentMonth);
+
+        const toast = document.getElementById('undoToast');
+        document.getElementById('undoMsg').innerText = appSettings.lang === 'en'
+            ? `Deleted "${lastDeletedBackup.value}"`
+            : `"${lastDeletedBackup.value}" हटाइयो`;
+        toast.classList.add('show');
+
+        clearTimeout(undoTimeout);
+        undoTimeout = setTimeout(() => {
+            toast.classList.remove('show');
+            lastDeletedBackup = null;
+        }, 4200);
+    }
+
+    function undoDelete() {
+        if (!lastDeletedBackup) return;
+        tithiData[lastDeletedBackup.key] = lastDeletedBackup.value;
+        localStorage.setItem('myTithiData', JSON.stringify(tithiData));
+        lastDeletedBackup = null;
+        document.getElementById('undoToast').classList.remove('show');
+        renderCalendar(currentYear, currentMonth);
+    }
+
+    function openEditForDay(day) {
+        const key = `${currentYear}-${currentMonth}-${day}`;
+        selectedDay = day;
+        editingKey = key;
+
+        const panel = document.getElementById('addEventPanel');
+        const btnPlus = document.getElementById('btnToggleAdd');
+        panel.classList.add('visible');
+        btnPlus.classList.add('open');
+
+        renderTithiChips();
+        switchAddMode('single');
+        document.getElementById('eventDaySelect').value = day;
+        document.getElementById('singleEventInput').value = tithiData[key] || "";
+        document.getElementById('singleEventInput').focus();
+    }
+
+    function toggleAddPanel() {
+        const panel = document.getElementById('addEventPanel');
+        const btnPlus = document.getElementById('btnToggleAdd');
+        const isOpen = panel.classList.toggle('visible');
+        btnPlus.classList.toggle('open', isOpen);
+
+        if (isOpen) {
+            editingKey = null;
+            document.getElementById('singleEventInput').value = "";
+            renderTithiChips();
+            populateBulkYears();
+            updateBulkPreview();
+        }
+    }
+
+    function switchAddMode(mode) {
+        addMode = mode;
+        document.getElementById('tabSingle').classList.toggle('active', mode === 'single');
+        document.getElementById('tabBulk').classList.toggle('active', mode === 'bulk');
+        document.getElementById('singleModeBox').style.display = mode === 'single' ? 'block' : 'none';
+        document.getElementById('bulkModeBox').style.display = mode === 'bulk' ? 'block' : 'none';
+    }
+
+    function renderTithiChips() {
+        const singleContainer = document.getElementById('singleTithiChips');
+        const bulkContainer = document.getElementById('bulkTithiChips');
+        const currentBulkVal = document.getElementById('bulkTithiName').value.trim();
+
+        singleContainer.innerHTML = allTithisList.map(t => {
+            const label = appSettings.lang === 'en' ? t.en : t.ne;
+            return `<button type="button" class="tithi-chip" onclick="selectSingleChip('${label}')">${label}</button>`;
+        }).join('');
+
+        bulkContainer.innerHTML = allTithisList.map(t => {
+            const label = appSettings.lang === 'en' ? t.en : t.ne;
+            const isSel = currentBulkVal === t.ne || currentBulkVal === t.en;
+            return `<button type="button" class="tithi-chip ${isSel ? 'selected' : ''}" onclick="selectBulkChip('${label}')">${label}</button>`;
+        }).join('');
+    }
+
+    function selectSingleChip(label) {
+        document.getElementById('singleEventInput').value = label;
+        document.getElementById('singleEventInput').focus();
+    }
+
+    function selectBulkChip(label) {
+        document.getElementById('bulkTithiName').value = label;
+        renderTithiChips();
+        updateBulkPreview();
+    }
+
+    function populateBulkYears() {
+        const yearSelect = document.getElementById('bulkYearSelect');
+        const years = Object.keys(calendarData);
+        yearSelect.innerHTML = years.map(y =>
+            `<option value="${y}" ${parseInt(y, 10) === currentYear ? 'selected' : ''}>${formatNum(y)}</option>`
+        ).join('');
+    }
+
+    function parseBulkPairs(rawStr, year) {
+        const normalized = normalizeDigits(rawStr);
+        const tokens = normalized.split(/[,;\n\s]+/).filter(Boolean);
+        const validItems = [];
+
+        tokens.forEach(token => {
+            const match = token.match(/^(\d{1,2})[\/\-](\d{1,2})$/);
+            if (match) {
+                const mNum = parseInt(match[1], 10);
+                const dNum = parseInt(match[2], 10);
+                if (mNum >= 1 && mNum <= 12 && calendarData[year]) {
+                    const mIdx = mNum - 1;
+                    const maxDays = calendarData[year].days[mIdx];
+                    if (dNum >= 1 && dNum <= maxDays) {
+                        validItems.push({ monthIdx: mIdx, day: dNum });
+                    }
+                }
+            }
+        });
+        return validItems;
+    }
+
+    function updateBulkPreview() {
+        const year = parseInt(document.getElementById('bulkYearSelect').value || currentYear, 10);
+        const rawDates = document.getElementById('bulkDatesInput').value;
+        const tithiName = document.getElementById('bulkTithiName').value.trim() || 'पूर्णिमा';
+        const previewEl = document.getElementById('bulkPreview');
+
+        const parsed = parseBulkPairs(rawDates, year);
+        if (parsed.length === 0) {
+            previewEl.innerText = appSettings.lang === 'en'
+                ? 'Example: 1/15 means Baisakh 15, 2/14 means Jestha 14'
+                : 'उदाहरण: 1/15 भन्नाले वैशाख १५ गते, 2/14 भन्नाले जेठ १४ गते';
+            return;
+        }
+
+        const labels = parsed.map(item => `${getMonthName(item.monthIdx)} ${formatNum(item.day)}`);
+        previewEl.innerText = `${tithiName} (${formatNum(year)}): ${labels.join(', ')}`;
+    }
+
+    function saveSingleEvent() {
+        const day = parseInt(document.getElementById('eventDaySelect').value, 10);
+        const input = document.getElementById('singleEventInput');
+        const text = input.value.trim();
+
+        if (!text) {
+            input.focus();
+            return;
+        }
+
+        const key = `${currentYear}-${currentMonth}-${day}`;
+        if (editingKey && editingKey !== key) {
+            delete tithiData[editingKey];
+        }
+
+        if (editingKey === key) {
+            tithiData[key] = text;
+        } else if (tithiData[key] && !tithiData[key].split(',').map(s => s.trim()).includes(text)) {
+            tithiData[key] = `${tithiData[key]}, ${text}`;
+        } else {
+            tithiData[key] = text;
+        }
+
+        editingKey = null;
+        selectedDay = day;
+        input.value = "";
+        localStorage.setItem('myTithiData', JSON.stringify(tithiData));
+        renderCalendar(currentYear, currentMonth);
+        toggleAddPanel();
+    }
+
+    function saveBulkTithi() {
+        const year = parseInt(document.getElementById('bulkYearSelect').value || currentYear, 10);
+        const tithiName = document.getElementById('bulkTithiName').value.trim();
+        const rawDates = document.getElementById('bulkDatesInput').value;
+
+        if (!tithiName) {
+            document.getElementById('bulkTithiName').focus();
+            return;
+        }
+
+        const parsed = parseBulkPairs(rawDates, year);
+        if (parsed.length === 0) {
+            alert(appSettings.lang === 'en'
+                ? 'Please enter valid month/day pairs like 1/15, 2/14'
+                : 'कृपया सही महिना/गते लेख्नुहोस् (जस्तै: 1/15, 2/14)');
+            return;
+        }
+
+        parsed.forEach(item => {
+            const key = `${year}-${item.monthIdx}-${item.day}`;
+            if (tithiData[key] && !tithiData[key].split(',').map(s => s.trim()).includes(tithiName)) {
+                tithiData[key] = `${tithiData[key]}, ${tithiName}`;
+            } else {
+                tithiData[key] = tithiName;
+            }
+        });
+
+        localStorage.setItem('myTithiData', JSON.stringify(tithiData));
+        document.getElementById('bulkDatesInput').value = "";
+        currentYear = year;
+        currentMonth = parsed[0].monthIdx;
+        selectedDay = parsed[0].day;
+        renderCalendar(currentYear, currentMonth);
+        toggleAddPanel();
+    }
+
+    function changeMonth(direction) {
+        currentMonth += direction;
+        if (currentMonth > 11) { currentMonth = 0; currentYear++; }
+        else if (currentMonth < 0) { currentMonth = 11; currentYear--; }
+        selectedDay = null;
+        editingKey = null;
+        document.getElementById('dateInfoBanner').classList.remove('visible');
+        renderCalendar(currentYear, currentMonth);
+    }
+
+    // Settings, Language & Theme Controls
+    function openSettings() {
+        document.getElementById('settingsModal').classList.add('open');
+        updateSettingsUI();
+    }
+
+    function closeSettings() {
+        document.getElementById('settingsModal').classList.remove('open');
+    }
+
+    function setLanguage(lang) {
+        appSettings.lang = lang;
+        localStorage.setItem('patro_lang', lang);
+        applyLanguageStrings();
+        updateTodayDate();
+        renderCalendar(currentYear, currentMonth);
+        renderTithiChips();
+        populateBulkYears();
+        updateBulkPreview();
+        updateSettingsUI();
+    }
+
+    function setTheme(theme) {
+        appSettings.theme = theme;
+        localStorage.setItem('patro_theme', theme);
+        document.documentElement.setAttribute('data-theme', theme === 'light' ? '' : theme);
+        updateSettingsUI();
+    }
+
+    function updateSettingsUI() {
+        document.getElementById('langNeBtn').classList.toggle('active', appSettings.lang === 'ne');
+        document.getElementById('langEnBtn').classList.toggle('active', appSettings.lang === 'en');
+
+        document.getElementById('themeLightBtn').classList.toggle('active', appSettings.theme === 'light');
+        document.getElementById('themeDarkBtn').classList.toggle('active', appSettings.theme === 'dark');
+        document.getElementById('themeEmeraldBtn').classList.toggle('active', appSettings.theme === 'emerald');
+        document.getElementById('themeIndigoBtn').classList.toggle('active', appSettings.theme === 'indigo');
+    }
+
+    function applyLanguageStrings() {
+        const isEn = appSettings.lang === 'en';
+        document.getElementById('btnPrevMonth').innerText = isEn ? '« Prev' : '« अघिल्लो';
+        document.getElementById('btnNextMonth').innerText = isEn ? 'Next »' : 'अर्को »';
+        updateSwipeHintText();
+        document.getElementById('addPanelTitle').innerText = 'Add Your Event';
+        document.getElementById('tabSingle').innerText = isEn ? 'Single Event' : 'एकल इभेन्ट';
+        document.getElementById('tabBulk').innerText = isEn ? 'Monthly Tithi (1/15)' : 'मासिक तिथि (1/15)';
+        document.getElementById('lblSelectDate').innerText = isEn ? 'Select Date' : 'गते छान्नुहोस्';
+        document.getElementById('lblQuickTithi').innerText = isEn ? 'Choose Tithi / Parva (Optional)' : 'तिथि वा पर्व छान्नुहोस् (वैकल्पिक)';
+        document.getElementById('lblEventName').innerText = isEn ? 'Event or Tithi Name' : 'इभेन्ट वा तिथिको नाम';
+        document.getElementById('btnSaveSingle').innerText = isEn ? 'Save Event' : 'सेभ गर्नुहोस्';
+        document.getElementById('lblBulkYear').innerText = isEn ? 'Select BS Year' : 'वर्ष छान्नुहोस् (BS Year)';
+        document.getElementById('lblBulkTithi').innerText = isEn ? 'Select Tithi' : 'तिथि छान्नुहोस् (सबै तिथिहरू)';
+        document.getElementById('lblBulkCustom').innerText = isEn ? 'Or type custom Tithi name' : 'वा आफैं तिथि लेख्नुहोस्';
+        document.getElementById('lblBulkDates').innerText = isEn ? 'Enter Month/Day (e.g. 1/15, 2/14, 8/12)' : 'महिना/गते हाल्नुहोस् (उदाहरण: 1/15, 2/14, 8/12)';
+        document.getElementById('btnSaveBulk').innerText = isEn ? 'Save Across All Months' : 'सबै महिनामा सेभ गर्नुहोस्';
+        document.getElementById('exportHelpText').innerText = isEn
+            ? 'Download standalone HTML file with all saved events to share with others.'
+            : 'तिथि परिवर्तन गरेपछि यो बटन थिचेर सेभ भएको कोड फाइल डाउनलोड गर्नुहोस्।';
+        document.getElementById('settingsTitle').innerText = isEn ? '⚙️ Settings & User Guide' : '⚙️ सेटिङ र प्रयोग गाइड';
+        document.getElementById('lblLangSetting').innerText = isEn ? 'Choose Language' : 'भाषा छान्नुहोस् (Language)';
+        document.getElementById('lblThemeSetting').innerText = isEn ? 'Choose UI Theme' : 'UI थिम छान्नुहोस् (Theme)';
+        document.getElementById('lblGuideSetting').innerText = isEn ? 'How to Use?' : 'कसरी चलाउने? (How to Use)';
+        document.getElementById('btnUndo').innerText = isEn ? 'Undo' : 'फिर्ता (Undo)';
+
+        document.getElementById('guideContent').innerHTML = isEn ? `
+            <ul>
+                <li><strong>Today vs Selected Date:</strong> Today's date is highlighted in green, while any selected event/date is highlighted in amber/gold so they never confuse you.</li>
+                <li><strong>View Date & Countdown:</strong> Tap any event to highlight its date on the calendar and see full BS/AD details.</li>
+                <li><strong>Edit & Delete (✓ Edit):</strong> Check <strong>✓ Edit</strong> at the top header to tap an event to edit it, or swipe it right to delete.</li>
+                <li><strong>Add Event (+):</strong> Tap <strong>+</strong> below the list to add a single event or bulk monthly tithis using <code>1/15, 2/14</code> format.</li>
+            </ul>
+        ` : `
+            <ul>
+                <li><strong>आज र रोजेको मितिको रङ:</strong> आजको मिति सधैं <strong>हरियो</strong> रङमा रहन्छ भने इभेन्ट वा गते रोज्दा त्यो मिति <strong>सुन्तला/पहेंलो</strong> रङमा छुट्टै हाइलाइट हुन्छ।</li>
+                <li><strong>सच्याउन र हटाउन (✓ Edit):</strong> माथि रहेको <strong>✓ Edit</strong> बक्समा चेकमार्क लगाएपछि मात्र इभेन्टमा ट्याप गरी सच्याउन र <strong>दायाँ स्वाइप (Right Swipe)</strong> गरी डिलिट गर्न मिल्छ।</li>
+                <li><strong>नयाँ इभेन्ट थप्न (+):</strong> तलको <strong>+</strong> बटन थिचेर एकल इभेन्ट वा <code>1/15, 2/14</code> फर्म्याटमा वर्षभरिको तिथि एकैपटक थप्नुहोस्।</li>
+            </ul>
+        `;
+    }
+
+    function downloadUpdatedCode() {
+        let grid = document.getElementById('calendarGrid');
+        let eventsList = document.getElementById('eventsList');
+        let daySelect = document.getElementById('eventDaySelect');
+
+        let tempGrid = grid.innerHTML;
+        let tempEvents = eventsList.innerHTML;
+        let tempSelect = daySelect.innerHTML;
+        let tempSelectVal = daySelect.value;
+
+        grid.innerHTML = "";
+        eventsList.innerHTML = "";
+        daySelect.innerHTML = "";
+
+        let fullHTML = "<!DOCTYPE html>\n<html lang=\"ne\">\n" + document.documentElement.innerHTML + "\n</html>";
+
+        let newDataString = "let tithiData = " + JSON.stringify(tithiData, null, 4) + ";";
+        fullHTML = fullHTML.replace(/\/\* DATA_START \*\/([\s\S]*?)\/\* DATA_END \*\//, "/* DATA_START */\n    " + newDataString + "\n    /* DATA_END */");
+
+        grid.innerHTML = tempGrid;
+        eventsList.innerHTML = tempEvents;
+        daySelect.innerHTML = tempSelect;
+        daySelect.value = tempSelectVal;
+
+        let blob = new Blob([fullHTML], { type: 'text/html' });
+        let a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'MeroPatro_Updated.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+
+        alert(appSettings.lang === 'en'
+            ? "Saved! 'MeroPatro_Updated.html' has been downloaded."
+            : "नयाँ तिथिहरू कोडमै सेभ भएर 'MeroPatro_Updated.html' डाउनलोड भयो!");
+    }
+
+    function startMidnightListener() {
+        setInterval(() => {
+            const now = new Date();
+            if (lastCheckedDate !== null && now.getDate() !== lastCheckedDate) {
+                updateTodayDate();
+                renderCalendar(currentYear, currentMonth);
+            }
+        }, 10000);
+    }
+
+    window.onload = () => {
+        setTheme(appSettings.theme);
+        applyLanguageStrings();
+        updateTodayDate();
+        currentYear = todayY;
+        currentMonth = todayM;
+        renderCalendar(currentYear, currentMonth);
+        startMidnightListener();
+    };
+</script>
+
+</body>
+</html>
