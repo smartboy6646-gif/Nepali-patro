@@ -31,6 +31,9 @@
             --select-ring: rgba(217, 119, 6, 0.25);
             --select-text: #b45309;
             --holiday-red: #e55347;
+            --ekadashi-bg: #fff1f2;
+            --ekadashi-border: #f43f5e;
+            --ekadashi-text: rgba(225, 29, 72, 0.24);
             --dot-default: #4b5563;
             --shadow-app: 0 4px 20px rgba(0, 0, 0, 0.06);
         }
@@ -54,6 +57,9 @@
             --select-ring: rgba(251, 191, 36, 0.28);
             --select-text: #fcd34d;
             --holiday-red: #f87171;
+            --ekadashi-bg: rgba(244, 63, 94, 0.16);
+            --ekadashi-border: #fb7185;
+            --ekadashi-text: rgba(251, 113, 133, 0.34);
             --dot-default: #94a3b8;
             --shadow-app: 0 4px 24px rgba(0, 0, 0, 0.45);
         }
@@ -76,6 +82,9 @@
             --select-ring: rgba(217, 119, 6, 0.25);
             --select-text: #b45309;
             --holiday-red: #e11d48;
+            --ekadashi-bg: #fff1f2;
+            --ekadashi-border: #e11d48;
+            --ekadashi-text: rgba(225, 29, 72, 0.22);
             --dot-default: #4A25E1;
         }
 
@@ -97,6 +106,9 @@
             --select-ring: rgba(217, 119, 6, 0.25);
             --select-text: #b45309;
             --holiday-red: #e05246;
+            --ekadashi-bg: #fff1f2;
+            --ekadashi-border: #e05246;
+            --ekadashi-text: rgba(224, 82, 70, 0.24);
             --dot-default: #0d9488;
         }
 
@@ -314,12 +326,36 @@
             justify-content: space-between;
             padding: 5px 2px 5px 2px;
             position: relative;
+            overflow: hidden;
             cursor: pointer;
             transition: background-color 0.15s, border-color 0.15s, box-shadow 0.15s, transform 0.1s;
         }
 
         .date-cell:active {
             transform: scale(0.96);
+        }
+
+        /* Ekadashi Special Cell Styling + Background Watermark */
+        .date-cell.ekadashi-cell {
+            background-color: var(--ekadashi-bg);
+            border: 1.5px solid var(--ekadashi-border);
+        }
+
+        .ekadashi-bg-label {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-16deg);
+            font-size: 0.56rem;
+            font-weight: 800;
+            color: var(--ekadashi-text);
+            white-space: nowrap;
+            pointer-events: none;
+            user-select: none;
+            letter-spacing: 0.2px;
+            z-index: 0;
+            width: 100%;
+            text-align: center;
         }
 
         /* Today Date Highlight (Distinct Accent Green/Indigo) */
@@ -353,6 +389,8 @@
             color: var(--text-main);
             line-height: 1.05;
             margin-top: 1px;
+            position: relative;
+            z-index: 1;
         }
 
         .nep-date.holiday {
@@ -367,6 +405,8 @@
             gap: 3px;
             line-height: 1;
             margin-bottom: 1px;
+            position: relative;
+            z-index: 1;
         }
 
         .event-dot {
@@ -946,8 +986,8 @@
         <div class="header-left">
             <img src="https://via.placeholder.com/45/2e9e5b/FFFFFF?text=MP" alt="App Logo" class="logo" onerror="this.src='https://via.placeholder.com/45/2e9e5b/FFFFFF?text=MP'">
             <div class="today-info">
-                <h1 class="today-date" id="topTodayBS">--</h1>
-                <div class="today-eng" id="topTodayAD">--</div>
+                <h1 class="today-date" id="topTodayBS">आजको मिति: पुष ४, २०८३, शनिबार</h1>
+                <div class="today-eng" id="topTodayAD">December 19, 2026</div>
             </div>
         </div>
         <div class="header-actions">
@@ -963,8 +1003,8 @@
     <div class="month-nav">
         <button class="btn-nav" id="btnPrevMonth" onclick="changeMonth(-1)">« अघिल्लो</button>
         <div class="month-title">
-            <h2 id="monthTitle">--</h2>
-            <span id="monthEngTitle">--</span>
+            <h2 id="monthTitle">पुष, २०८३</h2>
+            <span id="monthEngTitle">Dec/Jan</span>
         </div>
         <button class="btn-nav" id="btnNextMonth" onclick="changeMonth(1)">अर्को »</button>
     </div>
@@ -975,10 +1015,10 @@
     </div>
 
     <!-- Selected Event/Date Banner -->
-    <div class="date-info-banner" id="dateInfoBanner">
+    <div class="date-info-banner visible" id="dateInfoBanner">
         <div class="banner-details">
-            <span class="banner-bs" id="bannerBsText">--</span>
-            <span class="banner-ad" id="bannerAdText">--</span>
+            <span class="banner-bs" id="bannerBsText">पुष ५, २०८३ (आइतबार) • Ekadashi</span>
+            <span class="banner-ad" id="bannerAdText">December 20, 2026 — भोलि (१ दिन)</span>
         </div>
         <button class="btn-close-banner" onclick="closeDateBanner()">✕</button>
     </div>
@@ -986,8 +1026,8 @@
     <!-- Events Section Below Calendar -->
     <div class="events-section">
         <div class="events-header">
-            <h3 id="eventsSectionTitle">यस महिनाका तिथि तथा इभेन्टहरू</h3>
-            <span class="swipe-hint" id="swipeHintText">मिति हेर्न ट्याप गर्नुहोस्</span>
+            <h3 id="eventsSectionTitle">पुष का आउने इभेन्टहरू</h3>
+            <span class="swipe-hint" id="swipeHintText">मिति हेर्न इभेन्टमा ट्याप गर्नुहोस्</span>
         </div>
 
         <div class="events-list" id="eventsList"></div>
@@ -1066,7 +1106,7 @@
         <div class="setting-block">
             <h4 id="lblLangSetting">भाषा छान्नुहोस् (Language)</h4>
             <div class="option-grid">
-                <button class="option-btn" id="langNeBtn" onclick="setLanguage('ne')">नेपाली (Nepali)</button>
+                <button class="option-btn active" id="langNeBtn" onclick="setLanguage('ne')">नेपाली (Nepali)</button>
                 <button class="option-btn" id="langEnBtn" onclick="setLanguage('en')">English</button>
             </div>
         </div>
@@ -1075,7 +1115,7 @@
         <div class="setting-block">
             <h4 id="lblThemeSetting">UI थिम छान्नुहोस् (Theme)</h4>
             <div class="option-grid">
-                <button class="option-btn" id="themeLightBtn" onclick="setTheme('light')">☀️ सफा लाइट (Light)</button>
+                <button class="option-btn active" id="themeLightBtn" onclick="setTheme('light')">☀️ सफा लाइट (Light)</button>
                 <button class="option-btn" id="themeDarkBtn" onclick="setTheme('dark')">🌙 डार्क मोड (Dark)</button>
                 <button class="option-btn" id="themeEmeraldBtn" onclick="setTheme('emerald')">🌿 हरियो (Emerald)</button>
                 <button class="option-btn" id="themeIndigoBtn" onclick="setTheme('indigo')">💎 नीलो (Indigo)</button>
@@ -1085,7 +1125,13 @@
         <!-- How to Use Guide -->
         <div class="setting-block">
             <h4 id="lblGuideSetting">कसरी चलाउने? (How to Use)</h4>
-            <div class="guide-box" id="guideContent"></div>
+            <div class="guide-box" id="guideContent">
+            <ul>
+                <li><strong>आज र रोजेको मितिको रङ:</strong> आजको मिति सधैं <strong>हरियो</strong> रङमा रहन्छ भने इभेन्ट वा गते रोज्दा त्यो मिति <strong>सुन्तला/पहेंलो</strong> रङमा छुट्टै हाइलाइट हुन्छ।</li>
+                <li><strong>सच्याउन र हटाउन (✓ Edit):</strong> माथि रहेको <strong>✓ Edit</strong> बक्समा चेकमार्क लगाएपछि मात्र इभेन्टमा ट्याप गरी सच्याउन र <strong>दायाँ स्वाइप (Right Swipe)</strong> गरी डिलिट गर्न मिल्छ।</li>
+                <li><strong>नयाँ इभेन्ट थप्न (+):</strong> तलको <strong>+</strong> बटन थिचेर एकल इभेन्ट वा <code>1/15, 2/14</code> फर्म्याटमा वर्षभरिको तिथि एकैपटक थप्नुहोस्।</li>
+            </ul>
+        </div>
         </div>
     </div>
 </div>
@@ -1176,18 +1222,18 @@
 
     /* DATA_START */
     let tithiData = {
-        "2083-7-4": "Ekadashi",
-        "2083-7-15": "Ashtami",
-        "2083-7-18": "Ekadashi",
-        "2083-8-5": "Ekadashi",
-        "2083-8-19": "Ekadashi",
-        "2083-9-4": "Ekadashi",
-        "2083-9-19": "Ekadashi",
-        "2083-10-5": "Ekadashi",
-        "2083-10-19": "Ekadashi",
-        "2083-11-19": "Ekadashi",
-        "2083-11-4": "Ekadashi"
-    };
+    "2083-7-4": "Ekadashi",
+    "2083-7-15": "Ashtami",
+    "2083-7-18": "Ekadashi",
+    "2083-8-5": "Ekadashi",
+    "2083-8-19": "Ekadashi",
+    "2083-9-4": "Ekadashi",
+    "2083-9-19": "Ekadashi",
+    "2083-10-5": "Ekadashi",
+    "2083-10-19": "Ekadashi",
+    "2083-11-19": "Ekadashi",
+    "2083-11-4": "Ekadashi"
+};
     /* DATA_END */
 
     let localData = localStorage.getItem('myTithiData');
@@ -1216,9 +1262,15 @@
         return appSettings.lang === 'en' ? fullDayNamesEn[idx] : fullDayNamesNe[idx];
     }
 
+    function isEkadashiTitle(title) {
+        if (!title) return false;
+        const lower = title.toLowerCase();
+        return lower.includes('ekadashi') || lower.includes('ekadashai') || lower.includes('ekadasi') || lower.includes('एकादशी');
+    }
+
     function isHolidayTitle(title) {
         const lower = title.toLowerCase();
-        return lower.includes('ekadashi') || lower.includes('एकादशी') ||
+        return isEkadashiTitle(title) ||
                lower.includes('purnima') || lower.includes('पूर्णिमा') ||
                lower.includes('aaunsi') || lower.includes('औंसी');
     }
@@ -1352,6 +1404,7 @@
         const startDayIndex = getStartDay(year, month);
         const grid = document.getElementById('calendarGrid');
         const dayHeaders = appSettings.lang === 'en' ? shortDayNamesEn : shortDayNamesNe;
+        const ekadashiWatermarkText = appSettings.lang === 'en' ? 'Ekadashi' : 'एकादशी';
 
         let html = dayHeaders.map((name, idx) =>
             `<div class="day-name ${(idx === 0 || idx === 6) ? 'holiday' : ''}">${name}</div>`
@@ -1366,13 +1419,16 @@
             let adObj = getADDateObj(prevInfo.year, prevInfo.month, pd);
             let engStr = String(adObj.getDate()).padStart(2, '0');
             let key = `${prevInfo.year}-${prevInfo.month}-${pd}`;
-            let hasEv = Boolean(tithiData[key]);
+            let evText = tithiData[key] || "";
+            let hasEv = Boolean(evText);
+            let isEka = hasEv && isEkadashiTitle(evText);
 
             html += `
-                <div class="date-cell other-month" onclick="changeMonth(-1)">
-                    <span class="nep-date ${isHolidayCol ? 'holiday' : ''}">${formatNum(pd)}</span>
+                <div class="date-cell other-month ${isEka ? 'ekadashi-cell' : ''}" onclick="changeMonth(-1)">
+                    ${isEka ? `<span class="ekadashi-bg-label">${ekadashiWatermarkText}</span>` : ''}
+                    <span class="nep-date ${(isHolidayCol || isEka) ? 'holiday' : ''}">${formatNum(pd)}</span>
                     <div class="eng-row">
-                        ${hasEv ? `<span class="event-dot ${isHolidayCol ? 'holiday-dot' : ''}"></span>` : ''}
+                        ${hasEv ? `<span class="event-dot ${(isHolidayCol || isEka) ? 'holiday-dot' : ''}"></span>` : ''}
                         <span class="eng-date">${engStr}</span>
                     </div>
                 </div>
@@ -1386,19 +1442,22 @@
             let adObj = getADDateObj(year, month, d);
             let engStr = String(adObj.getDate()).padStart(2, '0');
 
-            let isToday = (year === todayY && month === todayM && d === todayD);
-            let isSelected = (selectedDay === d);
-            let cellClass = "date-cell";
-            if (isToday) cellClass += " today-cell";
-            if (isSelected) cellClass += " selected-cell";
-
             let key = `${year}-${month}-${d}`;
             let evText = tithiData[key] || "";
             let hasEv = Boolean(evText);
+            let isEka = hasEv && isEkadashiTitle(evText);
             let isSpecialHoliday = isHolidayCol || (hasEv && isHolidayTitle(evText));
+
+            let isToday = (year === todayY && month === todayM && d === todayD);
+            let isSelected = (selectedDay === d);
+            let cellClass = "date-cell";
+            if (isEka) cellClass += " ekadashi-cell";
+            if (isToday) cellClass += " today-cell";
+            if (isSelected) cellClass += " selected-cell";
 
             html += `
                 <div class="${cellClass}" onclick="onDateCellClick(${d})">
+                    ${isEka ? `<span class="ekadashi-bg-label">${ekadashiWatermarkText}</span>` : ''}
                     <span class="nep-date ${isSpecialHoliday ? 'holiday' : ''}">${formatNum(d)}</span>
                     <div class="eng-row">
                         ${hasEv ? `<span class="event-dot ${isSpecialHoliday ? 'holiday-dot' : ''}"></span>` : ''}
@@ -1418,13 +1477,16 @@
             let adObj = getADDateObj(nextInfo.year, nextInfo.month, nd);
             let engStr = String(adObj.getDate()).padStart(2, '0');
             let key = `${nextInfo.year}-${nextInfo.month}-${nd}`;
-            let hasEv = Boolean(tithiData[key]);
+            let evText = tithiData[key] || "";
+            let hasEv = Boolean(evText);
+            let isEka = hasEv && isEkadashiTitle(evText);
 
             html += `
-                <div class="date-cell other-month" onclick="changeMonth(1)">
-                    <span class="nep-date ${isHolidayCol ? 'holiday' : ''}">${formatNum(nd)}</span>
+                <div class="date-cell other-month ${isEka ? 'ekadashi-cell' : ''}" onclick="changeMonth(1)">
+                    ${isEka ? `<span class="ekadashi-bg-label">${ekadashiWatermarkText}</span>` : ''}
+                    <span class="nep-date ${(isHolidayCol || isEka) ? 'holiday' : ''}">${formatNum(nd)}</span>
                     <div class="eng-row">
-                        ${hasEv ? `<span class="event-dot ${isHolidayCol ? 'holiday-dot' : ''}"></span>` : ''}
+                        ${hasEv ? `<span class="event-dot ${(isHolidayCol || isEka) ? 'holiday-dot' : ''}"></span>` : ''}
                         <span class="eng-date">${engStr}</span>
                     </div>
                 </div>
@@ -1492,7 +1554,7 @@
         const daySelect = document.getElementById('eventDaySelect');
         const listContainer = document.getElementById('eventsList');
 
-        const titleSuffix = appSettings.lang === 'en' ? 'Events & Tithis' : 'का तिथि तथा इभेन्टहरू';
+        const titleSuffix = appSettings.lang === 'en' ? 'Upcoming Events' : 'का आउने इभेन्टहरू';
         document.getElementById('eventsSectionTitle').innerText = `${getMonthName(month)} ${titleSuffix}`;
 
         let prevSelected = selectedDay || (year === todayY && month === todayM ? todayD : 1);
@@ -1514,6 +1576,10 @@
         for (let d = 1; d <= totalDays; d++) {
             let key = `${year}-${month}-${d}`;
             if (tithiData[key]) {
+                let diffDays = getDaysDifferenceFromToday(year, month, d);
+                // Show ONLY upcoming events (today and future)
+                if (diffDays < 0) continue;
+
                 count++;
                 let title = tithiData[key];
                 let holidayClass = isHolidayTitle(title) ? 'holiday-card' : '';
@@ -1521,8 +1587,6 @@
                 let adObj = getADDateObj(year, month, d);
                 let engMonthShort = adObj.toLocaleString('en-US', { month: 'short' });
                 let barName = getFullDayName(adObj.getDay());
-
-                let diffDays = getDaysDifferenceFromToday(year, month, d);
                 let badge = formatRemainingDaysBadge(diffDays);
 
                 eventsHTML += `
@@ -1546,8 +1610,8 @@
 
         if (count === 0) {
             const emptyMsg = appSettings.lang === 'en'
-                ? 'No events or tithis for this month. Tap + below to add.'
-                : 'यस महिनामा कुनै तिथि वा इभेन्ट छैन। थप्न तलको + बटन थिच्नुहोस्।';
+                ? 'No upcoming events for this month. Tap + below to add.'
+                : 'यस महिनामा अब आउने कुनै इभेन्ट छैन। थप्न तलको + बटन थिच्नुहोस्।';
             listContainer.innerHTML = `<div class="no-events">${emptyMsg}</div>`;
         } else {
             listContainer.innerHTML = eventsHTML;
