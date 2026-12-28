@@ -31,14 +31,23 @@
             --select-ring: rgba(217, 119, 6, 0.25);
             --select-text: #b45309;
             --holiday-red: #e55347;
-            --ekadashi-bg: #fff1f2;
-            --ekadashi-border: #f43f5e;
-            --ekadashi-text: rgba(225, 29, 72, 0.24);
+
+            /* Event Pill Colors (Same Border as All Other Cells) */
+            --pill-ekadashi-bg: #e11d48;
+            --pill-ekadashi-text: #ffffff;
+            --pill-purnima-bg: #d97706;
+            --pill-purnima-text: #ffffff;
+            --pill-aaunsi-bg: #334155;
+            --pill-aaunsi-text: #ffffff;
+            --pill-event-bg: #0284c7;
+            --pill-event-text: #ffffff;
+            --pill-yearly-bg: #7c3aed;
+            --pill-yearly-text: #ffffff;
+
             --dot-default: #4b5563;
             --shadow-app: 0 4px 20px rgba(0, 0, 0, 0.06);
         }
 
-        /* UI Themes */
         [data-theme="dark"] {
             --bg-outer: #0b0f17;
             --bg-app: #131926;
@@ -57,9 +66,18 @@
             --select-ring: rgba(251, 191, 36, 0.28);
             --select-text: #fcd34d;
             --holiday-red: #f87171;
-            --ekadashi-bg: rgba(244, 63, 94, 0.16);
-            --ekadashi-border: #fb7185;
-            --ekadashi-text: rgba(251, 113, 133, 0.34);
+
+            --pill-ekadashi-bg: #e11d48;
+            --pill-ekadashi-text: #fff1f2;
+            --pill-purnima-bg: #f59e0b;
+            --pill-purnima-text: #111827;
+            --pill-aaunsi-bg: #475569;
+            --pill-aaunsi-text: #f8fafc;
+            --pill-event-bg: #0ea5e9;
+            --pill-event-text: #082f49;
+            --pill-yearly-bg: #8b5cf6;
+            --pill-yearly-text: #ffffff;
+
             --dot-default: #94a3b8;
             --shadow-app: 0 4px 24px rgba(0, 0, 0, 0.45);
         }
@@ -82,9 +100,6 @@
             --select-ring: rgba(217, 119, 6, 0.25);
             --select-text: #b45309;
             --holiday-red: #e11d48;
-            --ekadashi-bg: #fff1f2;
-            --ekadashi-border: #e11d48;
-            --ekadashi-text: rgba(225, 29, 72, 0.22);
             --dot-default: #4A25E1;
         }
 
@@ -106,9 +121,6 @@
             --select-ring: rgba(217, 119, 6, 0.25);
             --select-text: #b45309;
             --holiday-red: #e05246;
-            --ekadashi-bg: #fff1f2;
-            --ekadashi-border: #e05246;
-            --ekadashi-text: rgba(224, 82, 70, 0.24);
             --dot-default: #0d9488;
         }
 
@@ -140,7 +152,6 @@
             overflow-x: hidden;
         }
 
-        /* Top Header */
         .top-header {
             display: flex;
             align-items: center;
@@ -192,7 +203,6 @@
             flex-shrink: 0;
         }
 
-        /* Edit Mode Checkmark Toggle Button */
         .btn-edit-toggle {
             height: 36px;
             padding: 0 10px;
@@ -254,7 +264,40 @@
             transform: scale(0.95);
         }
 
-        /* Month Navigation */
+        .edit-toolbar {
+            display: none;
+            margin: 8px 12px 0 12px;
+            padding: 8px 10px;
+            border-radius: 10px;
+            background: var(--accent-soft);
+            border: 1px dashed var(--accent);
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .edit-mode-on .edit-toolbar {
+            display: flex;
+        }
+
+        .edit-toolbar-label {
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: var(--accent-text);
+        }
+
+        .btn-add-year {
+            padding: 6px 10px;
+            border-radius: 7px;
+            border: none;
+            background: var(--accent);
+            color: #ffffff;
+            font-size: 0.76rem;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
         .month-nav {
             display: flex;
             justify-content: space-between;
@@ -292,7 +335,6 @@
             color: var(--text-muted);
         }
 
-        /* Separated Date Boxes with Top Nepali & Bottom English Edges */
         .calendar-wrapper {
             padding: 4px 10px 8px 10px;
         }
@@ -315,8 +357,9 @@
             color: var(--holiday-red);
         }
 
+        /* Same border for ALL date cells */
         .date-cell {
-            height: 62px;
+            height: 68px;
             border-radius: 10px;
             background-color: var(--cell-bg);
             border: 1px solid var(--cell-border);
@@ -324,71 +367,42 @@
             flex-direction: column;
             align-items: center;
             justify-content: space-between;
-            padding: 5px 2px 5px 2px;
+            padding: 4px 2px;
             position: relative;
             overflow: hidden;
             cursor: pointer;
-            transition: background-color 0.15s, border-color 0.15s, box-shadow 0.15s, transform 0.1s;
+            transition: background-color 0.15s, box-shadow 0.15s, transform 0.1s;
         }
 
         .date-cell:active {
             transform: scale(0.96);
         }
 
-        /* Ekadashi Special Cell Styling + Background Watermark */
-        .date-cell.ekadashi-cell {
-            background-color: var(--ekadashi-bg);
-            border: 1.5px solid var(--ekadashi-border);
-        }
-
-        .ekadashi-bg-label {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%) rotate(-16deg);
-            font-size: 0.56rem;
-            font-weight: 800;
-            color: var(--ekadashi-text);
-            white-space: nowrap;
-            pointer-events: none;
-            user-select: none;
-            letter-spacing: 0.2px;
-            z-index: 0;
-            width: 100%;
-            text-align: center;
-        }
-
-        /* Today Date Highlight (Distinct Accent Green/Indigo) */
+        /* Subtle tint only (border stays identical to other cells) */
         .date-cell.today-cell {
-            border: 2px solid var(--accent);
-            background-color: var(--accent-soft);
+            background: var(--accent-soft);
+            box-shadow: inset 0 0 0 1px var(--accent);
         }
 
-        /* Selected Event/Date Highlight (Distinct Warm Amber/Gold so it never clashes with Today) */
         .date-cell.selected-cell {
-            border: 2px solid var(--select-border);
-            background-color: var(--select-bg);
-            box-shadow: 0 0 0 2px var(--select-ring);
+            background: var(--select-bg);
+            box-shadow: inset 0 0 0 1.5px var(--select-border);
         }
 
-        /* If Today itself is selected, keep Today's green fill with Amber selection ring */
         .date-cell.today-cell.selected-cell {
-            background-color: var(--accent-soft);
-            border: 2px solid var(--select-border);
-            box-shadow: 0 0 0 2px var(--select-ring);
+            background: var(--accent-soft);
+            box-shadow: inset 0 0 0 1.5px var(--select-border);
         }
 
         .date-cell.other-month {
             opacity: 0.36;
         }
 
-        /* Top-edge Nepali Date */
         .nep-date {
-            font-size: 1.18rem;
+            font-size: 1.12rem;
             font-weight: 700;
             color: var(--text-main);
             line-height: 1.05;
-            margin-top: 1px;
             position: relative;
             z-index: 1;
         }
@@ -397,45 +411,71 @@
             color: var(--holiday-red);
         }
 
-        /* Bottom-edge English Date + Event Dot */
+        /* Shared Pill Badge Style for Ekadashi & ALL other events */
+        .event-pill {
+            font-size: 0.54rem;
+            font-weight: 800;
+            line-height: 1.05;
+            padding: 2px 4px;
+            border-radius: 999px;
+            max-width: 96%;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            letter-spacing: 0.1px;
+            pointer-events: none;
+            user-select: none;
+            z-index: 1;
+        }
+
+        .event-pill.pill-ekadashi {
+            background: var(--pill-ekadashi-bg);
+            color: var(--pill-ekadashi-text);
+        }
+
+        .event-pill.pill-purnima {
+            background: var(--pill-purnima-bg);
+            color: var(--pill-purnima-text);
+        }
+
+        .event-pill.pill-aaunsi {
+            background: var(--pill-aaunsi-bg);
+            color: var(--pill-aaunsi-text);
+        }
+
+        .event-pill.pill-yearly {
+            background: var(--pill-yearly-bg);
+            color: var(--pill-yearly-text);
+        }
+
+        .event-pill.pill-event {
+            background: var(--pill-event-bg);
+            color: var(--pill-event-text);
+        }
+
         .eng-row {
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 3px;
             line-height: 1;
-            margin-bottom: 1px;
             position: relative;
             z-index: 1;
         }
 
-        .event-dot {
-            width: 4px;
-            height: 4px;
-            border-radius: 50%;
-            background-color: var(--dot-default);
-            display: inline-block;
-            flex-shrink: 0;
-        }
-
-        .event-dot.holiday-dot {
-            background-color: var(--holiday-red);
-        }
-
         .eng-date {
-            font-size: 0.7rem;
+            font-size: 0.67rem;
             color: var(--text-muted);
             font-weight: 600;
         }
 
-        /* Selected Date Info Banner (Matches Selected Amber Highlight) */
         .date-info-banner {
             display: none;
             margin: 8px 12px 2px 12px;
             padding: 10px 12px;
             border-radius: 10px;
             background: var(--select-bg);
-            border: 1.5px solid var(--select-border);
+            border: 1px solid var(--select-border);
             align-items: center;
             justify-content: space-between;
             gap: 8px;
@@ -472,7 +512,6 @@
             padding: 2px 6px;
         }
 
-        /* Events Section Below Calendar */
         .events-section {
             margin: 12px 12px 0 12px;
             padding-top: 12px;
@@ -510,7 +549,6 @@
             gap: 8px;
         }
 
-        /* Right Swipe to Delete Card (Active only in Edit Mode) */
         .swipe-wrapper {
             position: relative;
             border-radius: 10px;
@@ -549,7 +587,7 @@
             gap: 8px;
             background: var(--bg-card);
             border: 1px solid var(--border-subtle);
-            border-left: 4px solid var(--accent);
+            border-left: 4px solid var(--pill-event-bg);
             border-radius: 10px;
             padding: 10px 11px;
             touch-action: pan-y;
@@ -559,9 +597,11 @@
             transition: border-color 0.15s, background-color 0.15s;
         }
 
-        .event-card.holiday-card {
-            border-left-color: var(--holiday-red);
-        }
+        .event-card.card-ekadashi { border-left-color: var(--pill-ekadashi-bg); }
+        .event-card.card-purnima  { border-left-color: var(--pill-purnima-bg); }
+        .event-card.card-aaunsi   { border-left-color: var(--pill-aaunsi-bg); }
+        .event-card.card-yearly   { border-left-color: var(--pill-yearly-bg); }
+        .event-card.card-event    { border-left-color: var(--pill-event-bg); }
 
         .event-card.active-event-card {
             border-color: var(--select-border);
@@ -593,16 +633,28 @@
             flex: 1;
             padding-left: 4px;
             font-size: 0.9rem;
-            font-weight: 600;
+            font-weight: 700;
             color: var(--text-main);
             word-break: break-word;
         }
 
-        .holiday-card .event-title {
-            color: var(--holiday-red);
+        .card-ekadashi .event-title { color: var(--pill-ekadashi-bg); }
+        .card-purnima  .event-title { color: var(--pill-purnima-bg); }
+        .card-yearly   .event-title { color: var(--pill-yearly-bg); }
+        .card-event    .event-title { color: var(--pill-event-bg); }
+
+        .yearly-tag {
+            display: inline-block;
+            font-size: 0.62rem;
+            font-weight: 700;
+            padding: 1px 6px;
+            margin-left: 5px;
+            border-radius: 999px;
+            background: var(--accent-soft);
+            color: var(--accent-text);
+            vertical-align: middle;
         }
 
-        /* Remaining Days Pill on Side of Event */
         .event-right-meta {
             display: flex;
             align-items: center;
@@ -652,7 +704,6 @@
             border: 1px dashed var(--border-subtle);
         }
 
-        /* Plus Button Below Events List */
         .add-trigger-wrap {
             display: flex;
             flex-direction: column;
@@ -677,16 +728,9 @@
             transition: transform 0.2s, background-color 0.2s;
         }
 
-        .btn-plus-circle:active {
-            transform: scale(0.92);
-        }
+        .btn-plus-circle:active { transform: scale(0.92); }
+        .btn-plus-circle.open { transform: rotate(45deg); background: var(--holiday-red); }
 
-        .btn-plus-circle.open {
-            transform: rotate(45deg);
-            background: var(--holiday-red);
-        }
-
-        /* Hidden Add Your Event Panel */
         .add-event-panel {
             display: none;
             margin-top: 14px;
@@ -697,9 +741,7 @@
             animation: slideDown 0.2s ease;
         }
 
-        .add-event-panel.visible {
-            display: block;
-        }
+        .add-event-panel.visible { display: block; }
 
         @keyframes slideDown {
             from { opacity: 0; transform: translateY(-6px); }
@@ -741,17 +783,8 @@
             color: #ffffff;
         }
 
-        .form-group {
-            margin-bottom: 10px;
-        }
-
-        .form-label {
-            display: block;
-            font-size: 0.78rem;
-            font-weight: 600;
-            color: var(--text-muted);
-            margin-bottom: 4px;
-        }
+        .form-group { margin-bottom: 10px; }
+        .form-label { display: block; font-size: 0.78rem; font-weight: 600; color: var(--text-muted); margin-bottom: 4px; }
 
         .form-control {
             width: 100%;
@@ -762,6 +795,19 @@
             color: var(--text-main);
             font-size: 16px;
         }
+
+        .checkbox-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: var(--text-main);
+            margin: 8px 0 6px 0;
+            cursor: pointer;
+        }
+
+        .checkbox-row input { width: 17px; height: 17px; accent-color: var(--accent); }
 
         .tithi-chips {
             display: flex;
@@ -813,11 +859,7 @@
             margin-top: 4px;
         }
 
-        /* Export Section */
-        .action-section {
-            padding: 18px 12px 4px 12px;
-            text-align: center;
-        }
+        .action-section { padding: 18px 12px 4px 12px; text-align: center; }
 
         .btn-export {
             background: var(--bg-card);
@@ -831,14 +873,8 @@
             width: 100%;
         }
 
-        .help-text {
-            font-size: 0.75rem;
-            color: var(--text-muted);
-            margin-top: 6px;
-            display: block;
-        }
+        .help-text { font-size: 0.75rem; color: var(--text-muted); margin-top: 6px; display: block; }
 
-        /* Settings Modal */
         .modal-overlay {
             display: none;
             position: fixed;
@@ -849,9 +885,7 @@
             justify-content: center;
         }
 
-        .modal-overlay.open {
-            display: flex;
-        }
+        .modal-overlay.open { display: flex; }
 
         .modal-sheet {
             width: 100%;
@@ -874,10 +908,7 @@
             margin-bottom: 14px;
         }
 
-        .modal-header h3 {
-            margin: 0;
-            font-size: 1.05rem;
-        }
+        .modal-header h3 { margin: 0; font-size: 1.05rem; }
 
         .btn-close-modal {
             background: var(--bg-card);
@@ -890,21 +921,9 @@
             cursor: pointer;
         }
 
-        .setting-block {
-            margin-bottom: 16px;
-        }
-
-        .setting-block h4 {
-            margin: 0 0 8px 0;
-            font-size: 0.88rem;
-            color: var(--text-muted);
-        }
-
-        .option-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-        }
+        .setting-block { margin-bottom: 16px; }
+        .setting-block h4 { margin: 0 0 8px 0; font-size: 0.88rem; color: var(--text-muted); }
+        .option-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
         .option-btn {
             padding: 9px 10px;
@@ -918,11 +937,7 @@
             text-align: center;
         }
 
-        .option-btn.active {
-            border-color: var(--accent);
-            background: var(--accent-soft);
-            color: var(--accent-text);
-        }
+        .option-btn.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-text); }
 
         .guide-box {
             background: var(--bg-card);
@@ -934,16 +949,9 @@
             color: var(--text-main);
         }
 
-        .guide-box ul {
-            margin: 6px 0 0 0;
-            padding-left: 18px;
-        }
+        .guide-box ul { margin: 6px 0 0 0; padding-left: 18px; }
+        .guide-box li { margin-bottom: 6px; }
 
-        .guide-box li {
-            margin-bottom: 6px;
-        }
-
-        /* Undo Toast */
         .undo-toast {
             position: fixed;
             bottom: 20px;
@@ -962,9 +970,7 @@
             transition: transform 0.25s ease;
         }
 
-        .undo-toast.show {
-            transform: translateX(-50%) translateY(0);
-        }
+        .undo-toast.show { transform: translateX(-50%) translateY(0); }
 
         .btn-undo {
             background: var(--accent);
@@ -981,13 +987,12 @@
 <body>
 
 <div class="app-container" id="appRoot">
-    <!-- Header -->
     <div class="top-header">
         <div class="header-left">
             <img src="https://via.placeholder.com/45/2e9e5b/FFFFFF?text=MP" alt="App Logo" class="logo" onerror="this.src='https://via.placeholder.com/45/2e9e5b/FFFFFF?text=MP'">
             <div class="today-info">
-                <h1 class="today-date" id="topTodayBS">आजको मिति: पुष ४, २०८३, शनिबार</h1>
-                <div class="today-eng" id="topTodayAD">December 19, 2026</div>
+                <h1 class="today-date" id="topTodayBS">आजको मिति लोड हुँदैछ...</h1>
+                <div class="today-eng" id="topTodayAD"></div>
             </div>
         </div>
         <div class="header-actions">
@@ -999,7 +1004,11 @@
         </div>
     </div>
 
-    <!-- Month Navigation -->
+    <div class="edit-toolbar" id="editToolbar">
+        <span class="edit-toolbar-label" id="editToolbarLabel">Edit मोड चालू छ</span>
+        <button class="btn-add-year" id="btnOpenAddYear" onclick="openAddYearModal()">+ नयाँ वर्ष थप्नुहोस्</button>
+    </div>
+
     <div class="month-nav">
         <button class="btn-nav" id="btnPrevMonth" onclick="changeMonth(-1)">« अघिल्लो</button>
         <div class="month-title">
@@ -1009,35 +1018,30 @@
         <button class="btn-nav" id="btnNextMonth" onclick="changeMonth(1)">अर्को »</button>
     </div>
 
-    <!-- Calendar Grid -->
     <div class="calendar-wrapper" id="calendarWrapper">
         <div class="calendar-grid" id="calendarGrid"></div>
     </div>
 
-    <!-- Selected Event/Date Banner -->
-    <div class="date-info-banner visible" id="dateInfoBanner">
+    <div class="date-info-banner" id="dateInfoBanner">
         <div class="banner-details">
-            <span class="banner-bs" id="bannerBsText">पुष ५, २०८३ (आइतबार) • Ekadashi</span>
-            <span class="banner-ad" id="bannerAdText">December 20, 2026 — भोलि (१ दिन)</span>
+            <span class="banner-bs" id="bannerBsText"></span>
+            <span class="banner-ad" id="bannerAdText"></span>
         </div>
         <button class="btn-close-banner" onclick="closeDateBanner()">✕</button>
     </div>
 
-    <!-- Events Section Below Calendar -->
     <div class="events-section">
         <div class="events-header">
-            <h3 id="eventsSectionTitle">पुष का आउने इभेन्टहरू</h3>
+            <h3 id="eventsSectionTitle">का आउने इभेन्टहरू</h3>
             <span class="swipe-hint" id="swipeHintText">मिति हेर्न इभेन्टमा ट्याप गर्नुहोस्</span>
         </div>
 
         <div class="events-list" id="eventsList"></div>
 
-        <!-- Hidden by default: + Icon Trigger -->
         <div class="add-trigger-wrap">
             <button class="btn-plus-circle" id="btnToggleAdd" onclick="toggleAddPanel()" title="Add Your Event">+</button>
         </div>
 
-        <!-- Add Your Event Form Panel -->
         <div class="add-event-panel" id="addEventPanel">
             <h4 class="panel-title" id="addPanelTitle">Add Your Event</h4>
 
@@ -1046,7 +1050,6 @@
                 <button class="mode-tab" id="tabBulk" onclick="switchAddMode('bulk')">मासिक तिथि (1/15)</button>
             </div>
 
-            <!-- Mode 1: Single Date Event -->
             <div id="singleModeBox">
                 <div class="form-group">
                     <label class="form-label" id="lblSelectDate">गते छान्नुहोस्</label>
@@ -1060,10 +1063,13 @@
                     <label class="form-label" id="lblEventName">इभेन्ट वा तिथिको नाम</label>
                     <input type="text" id="singleEventInput" class="form-control" placeholder="जस्तै: एकादशी, पूर्णिमा, जन्मदिन...">
                 </div>
+                <label class="checkbox-row">
+                    <input type="checkbox" id="chkYearlyRecurring">
+                    <span id="lblYearlyRecurring">हरेक वर्ष दोहोरिने (Auto every year)</span>
+                </label>
                 <button class="btn-save-event" id="btnSaveSingle" onclick="saveSingleEvent()">सेभ गर्नुहोस्</button>
             </div>
 
-            <!-- Mode 2: Bulk Monthly Tithi (1/15 format) -->
             <div id="bulkModeBox" style="display: none;">
                 <div class="form-group">
                     <label class="form-label" id="lblBulkYear">वर्ष छान्नुहोस् (BS Year)</label>
@@ -1087,14 +1093,31 @@
         </div>
     </div>
 
-    <!-- Export Code Button -->
     <div class="action-section">
         <button class="btn-export" id="btnExportCode" onclick="downloadUpdatedCode()">💾 Save &amp; Get Code</button>
         <span class="help-text" id="exportHelpText">तिथि परिवर्तन गरेपछि यो बटन थिचेर सेभ भएको कोड फाइल डाउनलोड गर्नुहोस्।</span>
     </div>
 </div>
 
-<!-- Settings Modal -->
+<div class="modal-overlay" id="addYearModal" onclick="if(event.target===this) closeAddYearModal()">
+    <div class="modal-sheet">
+        <div class="modal-header">
+            <h3 id="addYearModalTitle">📅 नयाँ वर्ष थप्नुहोस् (Add BS Year)</h3>
+            <button class="btn-close-modal" onclick="closeAddYearModal()">✕</button>
+        </div>
+        <div class="form-group">
+            <label class="form-label" id="lblNewYearNum">नयाँ BS वर्ष (जस्तै: 2086)</label>
+            <input type="number" id="newYearInput" class="form-control" placeholder="2086">
+        </div>
+        <div class="form-group">
+            <label class="form-label" id="lblNewYearDays">वैशाख देखि चैतसम्म १२ महिनाको अन्तिम गते लगातार हाल्नुहोस्</label>
+            <input type="text" id="newYearDaysInput" class="form-control" oninput="previewNewYearDays()" placeholder="31, 31, 32, 31, 31, 30, 30, 29, 30, 29, 30, 30">
+            <div class="bulk-preview" id="newYearPreview">उदाहरण: 31, 31, 32, 31, 31, 30, 30, 29, 30, 29, 30, 30 (जम्मा १२ वटा संख्या)</div>
+        </div>
+        <button class="btn-save-event" id="btnSaveNewYear" onclick="saveNewYear()">नयाँ वर्ष सेभ गर्नुहोस्</button>
+    </div>
+</div>
+
 <div class="modal-overlay" id="settingsModal" onclick="if(event.target===this) closeSettings()">
     <div class="modal-sheet">
         <div class="modal-header">
@@ -1102,7 +1125,6 @@
             <button class="btn-close-modal" onclick="closeSettings()">✕</button>
         </div>
 
-        <!-- Language Switcher -->
         <div class="setting-block">
             <h4 id="lblLangSetting">भाषा छान्नुहोस् (Language)</h4>
             <div class="option-grid">
@@ -1111,7 +1133,6 @@
             </div>
         </div>
 
-        <!-- Theme Switcher -->
         <div class="setting-block">
             <h4 id="lblThemeSetting">UI थिम छान्नुहोस् (Theme)</h4>
             <div class="option-grid">
@@ -1122,35 +1143,24 @@
             </div>
         </div>
 
-        <!-- How to Use Guide -->
         <div class="setting-block">
             <h4 id="lblGuideSetting">कसरी चलाउने? (How to Use)</h4>
-            <div class="guide-box" id="guideContent">
-            <ul>
-                <li><strong>आज र रोजेको मितिको रङ:</strong> आजको मिति सधैं <strong>हरियो</strong> रङमा रहन्छ भने इभेन्ट वा गते रोज्दा त्यो मिति <strong>सुन्तला/पहेंलो</strong> रङमा छुट्टै हाइलाइट हुन्छ।</li>
-                <li><strong>सच्याउन र हटाउन (✓ Edit):</strong> माथि रहेको <strong>✓ Edit</strong> बक्समा चेकमार्क लगाएपछि मात्र इभेन्टमा ट्याप गरी सच्याउन र <strong>दायाँ स्वाइप (Right Swipe)</strong> गरी डिलिट गर्न मिल्छ।</li>
-                <li><strong>नयाँ इभेन्ट थप्न (+):</strong> तलको <strong>+</strong> बटन थिचेर एकल इभेन्ट वा <code>1/15, 2/14</code> फर्म्याटमा वर्षभरिको तिथि एकैपटक थप्नुहोस्।</li>
-            </ul>
-        </div>
+            <div class="guide-box" id="guideContent"></div>
         </div>
     </div>
 </div>
 
-<!-- Undo Toast -->
 <div class="undo-toast" id="undoToast">
     <span id="undoMsg">इभेन्ट हटाइयो</span>
     <button class="btn-undo" id="btnUndo" onclick="undoDelete()">फिर्ता (Undo)</button>
 </div>
 
 <script>
-    // Prevent pinch-zoom & double-tap zoom across iOS & Android
     document.addEventListener('gesturestart', function(e) { e.preventDefault(); }, { passive: false });
     document.addEventListener('gesturechange', function(e) { e.preventDefault(); }, { passive: false });
     document.addEventListener('gestureend', function(e) { e.preventDefault(); }, { passive: false });
     document.addEventListener('touchmove', function(e) {
-        if (e.touches && e.touches.length > 1) {
-            e.preventDefault();
-        }
+        if (e.touches && e.touches.length > 1) e.preventDefault();
     }, { passive: false });
 
     let lastTouchEndTime = 0;
@@ -1159,9 +1169,7 @@
         const tag = e.target ? e.target.tagName : '';
         if (now - lastTouchEndTime <= 300 && tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'SELECT') {
             e.preventDefault();
-            if (e.target && typeof e.target.click === 'function') {
-                e.target.click();
-            }
+            if (e.target && typeof e.target.click === 'function') e.target.click();
         }
         lastTouchEndTime = now;
     }, { passive: false });
@@ -1196,14 +1204,27 @@
         { ne: "संक्रान्ति", en: "Sankranti" }
     ];
 
-    const calendarData = {
+    /* CALENDAR_START */
+    let calendarData = {
         2082: { days: [31, 31, 31, 32, 31, 31, 30, 29, 30, 29, 30, 30] },
         2083: { days: [31, 31, 32, 31, 31, 30, 30, 29, 30, 29, 30, 30] },
         2084: { days: [31, 31, 31, 32, 31, 31, 30, 29, 30, 29, 30, 30] },
         2085: { days: [31, 31, 32, 31, 31, 30, 30, 29, 30, 29, 30, 30] }
     };
+    /* CALENDAR_END */
 
-    const anchorYear = 2083, anchorMonth = 7, anchorStartDay = 2; // मंसिर १ = मंगलबार
+    /* RECURRING_START */
+    let recurringEvents = {
+        "0-1": "नयाँ वर्ष",
+        "3-1": "साउने संक्रान्ति",
+        "8-15": "तमु ल्होसार",
+        "9-1": "माघे संक्रान्ति",
+        "9-16": "शहीद दिवस",
+        "10-7": "प्रजातन्त्र दिवस"
+    };
+    /* RECURRING_END */
+
+    const anchorYear = 2083, anchorMonth = 7, anchorStartDay = 2;
 
     let todayY, todayM, todayD;
     let currentYear, currentMonth;
@@ -1222,24 +1243,28 @@
 
     /* DATA_START */
     let tithiData = {
-    "2083-7-4": "Ekadashi",
-    "2083-7-15": "Ashtami",
-    "2083-7-18": "Ekadashi",
-    "2083-8-5": "Ekadashi",
-    "2083-8-19": "Ekadashi",
-    "2083-9-4": "Ekadashi",
-    "2083-9-19": "Ekadashi",
-    "2083-10-5": "Ekadashi",
-    "2083-10-19": "Ekadashi",
-    "2083-11-19": "Ekadashi",
-    "2083-11-4": "Ekadashi"
-};
+        "2083-7-4": "Ekadashi",
+        "2083-7-15": "Ashtami",
+        "2083-7-18": "Ekadashi",
+        "2083-8-5": "Ekadashi",
+        "2083-8-19": "Ekadashi",
+        "2083-9-4": "Ekadashi",
+        "2083-9-19": "Ekadashi",
+        "2083-10-5": "Ekadashi",
+        "2083-10-19": "Ekadashi",
+        "2083-11-19": "Ekadashi",
+        "2083-11-4": "Ekadashi"
+    };
     /* DATA_END */
 
+    let localCalData = localStorage.getItem('myCalendarYears');
+    if (localCalData) { try { calendarData = { ...calendarData, ...JSON.parse(localCalData) }; } catch (e) {} }
+
+    let localRecurring = localStorage.getItem('myRecurringEvents');
+    if (localRecurring) { try { recurringEvents = { ...recurringEvents, ...JSON.parse(localRecurring) }; } catch (e) {} }
+
     let localData = localStorage.getItem('myTithiData');
-    if (localData) {
-        tithiData = { ...tithiData, ...JSON.parse(localData) };
-    }
+    if (localData) { try { tithiData = { ...tithiData, ...JSON.parse(localData) }; } catch (e) {} }
 
     function escapeHTML(str) {
         return str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[m]);
@@ -1262,17 +1287,44 @@
         return appSettings.lang === 'en' ? fullDayNamesEn[idx] : fullDayNamesNe[idx];
     }
 
-    function isEkadashiTitle(title) {
-        if (!title) return false;
-        const lower = title.toLowerCase();
-        return lower.includes('ekadashi') || lower.includes('ekadashai') || lower.includes('ekadasi') || lower.includes('एकादशी');
+    function getCombinedEvent(year, month, day) {
+        const recKey = `${month}-${day}`;
+        const specKey = `${year}-${month}-${day}`;
+        const recVal = recurringEvents[recKey] || "";
+        const specVal = tithiData[specKey] || "";
+
+        if (recVal && specVal) {
+            if (specVal.includes(recVal)) return { text: specVal, isRecurring: true, hasSpecific: true };
+            return { text: `${recVal}, ${specVal}`, isRecurring: true, hasSpecific: true };
+        }
+        if (recVal) return { text: recVal, isRecurring: true, hasSpecific: false };
+        if (specVal) return { text: specVal, isRecurring: false, hasSpecific: true };
+        return { text: "", isRecurring: false, hasSpecific: false };
     }
 
-    function isHolidayTitle(title) {
-        const lower = title.toLowerCase();
-        return isEkadashiTitle(title) ||
-               lower.includes('purnima') || lower.includes('पूर्णिमा') ||
-               lower.includes('aaunsi') || lower.includes('औंसी');
+    function getEventCategory(title, isRecurring) {
+        const lower = (title || "").toLowerCase();
+        if (lower.includes('ekadashi') || lower.includes('ekadashai') || lower.includes('ekadasi') || lower.includes('एकादशी')) {
+            return 'ekadashi';
+        }
+        if (lower.includes('purnima') || lower.includes('पूर्णिमा')) {
+            return 'purnima';
+        }
+        if (lower.includes('aaunsi') || lower.includes('औंसी')) {
+            return 'aaunsi';
+        }
+        if (isRecurring) {
+            return 'yearly';
+        }
+        return 'event';
+    }
+
+    function getPillLabel(title, category) {
+        if (category === 'ekadashi') return appSettings.lang === 'en' ? 'Ekadashi' : 'एकादशी';
+        if (category === 'purnima')  return appSettings.lang === 'en' ? 'Purnima'  : 'पूर्णिमा';
+        if (category === 'aaunsi')   return appSettings.lang === 'en' ? 'Aaunsi'   : 'औंसी';
+        const firstPart = title.split(',')[0].trim();
+        return firstPart.length > 9 ? firstPart.slice(0, 8) + '…' : firstPart;
     }
 
     function updateTodayDate() {
@@ -1292,34 +1344,17 @@
             while (diffDays > 0) {
                 let daysInM = calendarData[curY] ? calendarData[curY].days[curM] : 30;
                 let rem = daysInM - curD + 1;
-                if (diffDays >= rem) {
-                    diffDays -= rem;
-                    curD = 1;
-                    curM++;
-                    if (curM > 11) { curM = 0; curY++; }
-                } else {
-                    curD += diffDays;
-                    diffDays = 0;
-                }
+                if (diffDays >= rem) { diffDays -= rem; curD = 1; curM++; if (curM > 11) { curM = 0; curY++; } }
+                else { curD += diffDays; diffDays = 0; }
             }
         } else {
             while (diffDays < 0) {
-                if (curD > 1) {
-                    let step = Math.min(-diffDays, curD - 1);
-                    curD -= step;
-                    diffDays += step;
-                } else {
-                    curM--;
-                    if (curM < 0) { curM = 11; curY--; }
-                    curD = calendarData[curY] ? calendarData[curY].days[curM] : 30;
-                    diffDays += 1;
-                }
+                if (curD > 1) { let step = Math.min(-diffDays, curD - 1); curD -= step; diffDays += step; }
+                else { curM--; if (curM < 0) { curM = 11; curY--; } curD = calendarData[curY] ? calendarData[curY].days[curM] : 30; diffDays += 1; }
             }
         }
 
-        todayY = curY;
-        todayM = curM;
-        todayD = curD;
+        todayY = curY; todayM = curM; todayD = curD;
 
         const prefix = appSettings.lang === 'en' ? 'Today:' : 'आजको मिति:';
         document.getElementById('topTodayBS').innerText = `${prefix} ${getMonthName(todayM)} ${formatNum(todayD)}, ${formatNum(todayY)}, ${todayBarName}`;
@@ -1331,14 +1366,16 @@
         if (targetYear > anchorYear || (targetYear === anchorYear && targetMonth > anchorMonth)) {
             let y = anchorYear, m = anchorMonth;
             while (y < targetYear || m < targetMonth) {
-                daysDiff += calendarData[y].days[m]; m++; if (m > 11) { m = 0; y++; }
+                let dInM = calendarData[y] ? calendarData[y].days[m] : 30;
+                daysDiff += dInM; m++; if (m > 11) { m = 0; y++; }
             }
             return (anchorStartDay + daysDiff) % 7;
         } else {
             let y = anchorYear, m = anchorMonth;
             while (y > targetYear || m > targetMonth) {
                 m--; if (m < 0) { m = 11; y--; }
-                daysDiff += calendarData[y].days[m];
+                let dInM = calendarData[y] ? calendarData[y].days[m] : 30;
+                daysDiff += dInM;
             }
             return (anchorStartDay - (daysDiff % 7) + 7) % 7;
         }
@@ -1348,10 +1385,17 @@
         let daysDiff = 0;
         if (targetYear > anchorYear || (targetYear === anchorYear && targetMonth > anchorMonth)) {
             let y = anchorYear, m = anchorMonth;
-            while (y < targetYear || m < targetMonth) { daysDiff += calendarData[y].days[m]; m++; if (m > 11) { m = 0; y++; } }
+            while (y < targetYear || m < targetMonth) {
+                let dInM = calendarData[y] ? calendarData[y].days[m] : 30;
+                daysDiff += dInM; m++; if (m > 11) { m = 0; y++; }
+            }
         } else if (targetYear < anchorYear || (targetYear === anchorYear && targetMonth < anchorMonth)) {
             let y = anchorYear, m = anchorMonth;
-            while (y > targetYear || m > targetMonth) { m--; if (m < 0) { m = 11; y--; } daysDiff -= calendarData[y].days[m]; }
+            while (y > targetYear || m > targetMonth) {
+                m--; if (m < 0) { m = 11; y--; }
+                let dInM = calendarData[y] ? calendarData[y].days[m] : 30;
+                daysDiff -= dInM;
+            }
         }
         daysDiff += (targetDay - 1);
         let resultDate = new Date(2026, 10, 17);
@@ -1367,18 +1411,12 @@
 
     function formatRemainingDaysBadge(diffDays) {
         const isEn = appSettings.lang === 'en';
-        if (diffDays === 0) {
-            return { text: isEn ? 'Today' : 'आज', cls: 'today-badge' };
-        } else if (diffDays === 1) {
-            return { text: isEn ? '1 day left' : 'भोलि (१ दिन)', cls: '' };
-        } else if (diffDays > 1) {
-            return { text: isEn ? `${diffDays} days left` : `${formatNum(diffDays)} दिन बाँकी`, cls: '' };
-        } else if (diffDays === -1) {
-            return { text: isEn ? 'Yesterday' : 'हिजो', cls: 'past-badge' };
-        } else {
-            const ago = Math.abs(diffDays);
-            return { text: isEn ? `${ago}d ago` : `${formatNum(ago)} दिन अघि`, cls: 'past-badge' };
-        }
+        if (diffDays === 0) return { text: isEn ? 'Today' : 'आज', cls: 'today-badge' };
+        if (diffDays === 1) return { text: isEn ? '1 day left' : 'भोलि (१ दिन)', cls: '' };
+        if (diffDays > 1)  return { text: isEn ? `${diffDays} days left` : `${formatNum(diffDays)} दिन बाँकी`, cls: '' };
+        if (diffDays === -1) return { text: isEn ? 'Yesterday' : 'हिजो', cls: 'past-badge' };
+        const ago = Math.abs(diffDays);
+        return { text: isEn ? `${ago}d ago` : `${formatNum(ago)} दिन अघि`, cls: 'past-badge' };
     }
 
     function getPrevMonthInfo(year, month) {
@@ -1394,6 +1432,24 @@
         return { year: ny, month: nm };
     }
 
+    function buildCellHTML(opts) {
+        const { day, engStr, isHolidayCol, evInfo, extraClass, clickHandler } = opts;
+        const hasEv = Boolean(evInfo.text);
+        const cat = hasEv ? getEventCategory(evInfo.text, evInfo.isRecurring) : null;
+        const pillText = hasEv ? getPillLabel(evInfo.text, cat) : '';
+        const isRedDate = isHolidayCol || cat === 'ekadashi' || cat === 'purnima';
+
+        return `
+            <div class="date-cell ${extraClass}" onclick="${clickHandler}">
+                <span class="nep-date ${isRedDate ? 'holiday' : ''}">${formatNum(day)}</span>
+                ${hasEv ? `<span class="event-pill pill-${cat}">${escapeHTML(pillText)}</span>` : ''}
+                <div class="eng-row">
+                    <span class="eng-date">${engStr}</span>
+                </div>
+            </div>
+        `;
+    }
+
     function renderCalendar(year, month) {
         if (!calendarData[year]) return;
 
@@ -1404,13 +1460,11 @@
         const startDayIndex = getStartDay(year, month);
         const grid = document.getElementById('calendarGrid');
         const dayHeaders = appSettings.lang === 'en' ? shortDayNamesEn : shortDayNamesNe;
-        const ekadashiWatermarkText = appSettings.lang === 'en' ? 'Ekadashi' : 'एकादशी';
 
         let html = dayHeaders.map((name, idx) =>
             `<div class="day-name ${(idx === 0 || idx === 6) ? 'holiday' : ''}">${name}</div>`
         ).join('');
 
-        // Previous month trailing overflow cells
         const prevInfo = getPrevMonthInfo(year, month);
         for (let i = startDayIndex - 1; i >= 0; i--) {
             let pd = prevInfo.days - i;
@@ -1418,56 +1472,24 @@
             let isHolidayCol = (colIdx === 0 || colIdx === 6);
             let adObj = getADDateObj(prevInfo.year, prevInfo.month, pd);
             let engStr = String(adObj.getDate()).padStart(2, '0');
-            let key = `${prevInfo.year}-${prevInfo.month}-${pd}`;
-            let evText = tithiData[key] || "";
-            let hasEv = Boolean(evText);
-            let isEka = hasEv && isEkadashiTitle(evText);
-
-            html += `
-                <div class="date-cell other-month ${isEka ? 'ekadashi-cell' : ''}" onclick="changeMonth(-1)">
-                    ${isEka ? `<span class="ekadashi-bg-label">${ekadashiWatermarkText}</span>` : ''}
-                    <span class="nep-date ${(isHolidayCol || isEka) ? 'holiday' : ''}">${formatNum(pd)}</span>
-                    <div class="eng-row">
-                        ${hasEv ? `<span class="event-dot ${(isHolidayCol || isEka) ? 'holiday-dot' : ''}"></span>` : ''}
-                        <span class="eng-date">${engStr}</span>
-                    </div>
-                </div>
-            `;
+            let evInfo = getCombinedEvent(prevInfo.year, prevInfo.month, pd);
+            html += buildCellHTML({ day: pd, engStr, isHolidayCol, evInfo, extraClass: 'other-month', clickHandler: 'changeMonth(-1)' });
         }
 
-        // Current month cells (Nepali near top edge, English near bottom edge)
         for (let d = 1; d <= totalDays; d++) {
             const colIdx = (startDayIndex + d - 1) % 7;
             const isHolidayCol = (colIdx === 0 || colIdx === 6);
             let adObj = getADDateObj(year, month, d);
             let engStr = String(adObj.getDate()).padStart(2, '0');
+            let evInfo = getCombinedEvent(year, month, d);
 
-            let key = `${year}-${month}-${d}`;
-            let evText = tithiData[key] || "";
-            let hasEv = Boolean(evText);
-            let isEka = hasEv && isEkadashiTitle(evText);
-            let isSpecialHoliday = isHolidayCol || (hasEv && isHolidayTitle(evText));
+            let extraClass = "";
+            if (year === todayY && month === todayM && d === todayD) extraClass += " today-cell";
+            if (selectedDay === d) extraClass += " selected-cell";
 
-            let isToday = (year === todayY && month === todayM && d === todayD);
-            let isSelected = (selectedDay === d);
-            let cellClass = "date-cell";
-            if (isEka) cellClass += " ekadashi-cell";
-            if (isToday) cellClass += " today-cell";
-            if (isSelected) cellClass += " selected-cell";
-
-            html += `
-                <div class="${cellClass}" onclick="onDateCellClick(${d})">
-                    ${isEka ? `<span class="ekadashi-bg-label">${ekadashiWatermarkText}</span>` : ''}
-                    <span class="nep-date ${isSpecialHoliday ? 'holiday' : ''}">${formatNum(d)}</span>
-                    <div class="eng-row">
-                        ${hasEv ? `<span class="event-dot ${isSpecialHoliday ? 'holiday-dot' : ''}"></span>` : ''}
-                        <span class="eng-date">${engStr}</span>
-                    </div>
-                </div>
-            `;
+            html += buildCellHTML({ day: d, engStr, isHolidayCol, evInfo, extraClass: extraClass.trim(), clickHandler: `onDateCellClick(${d})` });
         }
 
-        // Next month leading overflow cells
         const nextInfo = getNextMonthInfo(year, month);
         const totalCellsSoFar = startDayIndex + totalDays;
         const extraCells = totalCellsSoFar % 7 === 0 ? 0 : 7 - (totalCellsSoFar % 7);
@@ -1476,21 +1498,8 @@
             let isHolidayCol = (colIdx === 0 || colIdx === 6);
             let adObj = getADDateObj(nextInfo.year, nextInfo.month, nd);
             let engStr = String(adObj.getDate()).padStart(2, '0');
-            let key = `${nextInfo.year}-${nextInfo.month}-${nd}`;
-            let evText = tithiData[key] || "";
-            let hasEv = Boolean(evText);
-            let isEka = hasEv && isEkadashiTitle(evText);
-
-            html += `
-                <div class="date-cell other-month ${isEka ? 'ekadashi-cell' : ''}" onclick="changeMonth(1)">
-                    ${isEka ? `<span class="ekadashi-bg-label">${ekadashiWatermarkText}</span>` : ''}
-                    <span class="nep-date ${(isHolidayCol || isEka) ? 'holiday' : ''}">${formatNum(nd)}</span>
-                    <div class="eng-row">
-                        ${hasEv ? `<span class="event-dot ${(isHolidayCol || isEka) ? 'holiday-dot' : ''}"></span>` : ''}
-                        <span class="eng-date">${engStr}</span>
-                    </div>
-                </div>
-            `;
+            let evInfo = getCombinedEvent(nextInfo.year, nextInfo.month, nd);
+            html += buildCellHTML({ day: nd, engStr, isHolidayCol, evInfo, extraClass: 'other-month', clickHandler: 'changeMonth(1)' });
         }
 
         grid.innerHTML = html;
@@ -1501,8 +1510,8 @@
         const adObj = getADDateObj(year, month, day);
         const barName = getFullDayName(adObj.getDay());
         const adFormatted = adObj.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
-        const key = `${year}-${month}-${day}`;
-        const evTitle = tithiData[key] ? ` • ${tithiData[key]}` : '';
+        const evInfo = getCombinedEvent(year, month, day);
+        const evTitle = evInfo.text ? ` • ${evInfo.text}` : '';
         const diff = getDaysDifferenceFromToday(year, month, day);
         const badge = formatRemainingDaysBadge(diff);
 
@@ -1526,12 +1535,9 @@
         if (daySelect) daySelect.value = day;
     }
 
-    // Edit Mode Checkmark Toggle (Controls BOTH Edit & Swipe-Delete)
     function toggleEditMode() {
         isEditMode = !isEditMode;
-        if (!isEditMode) {
-            editingKey = null;
-        }
+        if (!isEditMode) editingKey = null;
         const btn = document.getElementById('btnEditToggle');
         const root = document.getElementById('appRoot');
         btn.classList.toggle('active', isEditMode);
@@ -1542,11 +1548,9 @@
     function updateSwipeHintText() {
         const isEn = appSettings.lang === 'en';
         const hintEl = document.getElementById('swipeHintText');
-        if (isEditMode) {
-            hintEl.innerText = isEn ? 'Tap to edit • Swipe right to delete →' : 'ट्याप गरी सच्याउनुहोस् • दायाँ स्वाइप गरी हटाउनुहोस् →';
-        } else {
-            hintEl.innerText = isEn ? 'Tap event to view date' : 'मिति हेर्न इभेन्टमा ट्याप गर्नुहोस्';
-        }
+        hintEl.innerText = isEditMode
+            ? (isEn ? 'Tap to edit • Swipe right to delete →' : 'ट्याप गरी सच्याउनुहोस् • दायाँ स्वाइप गरी हटाउनुहोस् →')
+            : (isEn ? 'Tap event to view date' : 'मिति हेर्न इभेन्टमा ट्याप गर्नुहोस्');
     }
 
     function renderBottomEvents(year, month) {
@@ -1572,17 +1576,17 @@
         let eventsHTML = "";
         let count = 0;
         const deleteLabel = appSettings.lang === 'en' ? 'Release to Delete 🗑️' : 'छोड्नुहोस्, डिलिट हुन्छ 🗑️';
+        const yearlyBadgeText = appSettings.lang === 'en' ? 'Yearly' : 'वार्षिक';
 
         for (let d = 1; d <= totalDays; d++) {
-            let key = `${year}-${month}-${d}`;
-            if (tithiData[key]) {
+            let evInfo = getCombinedEvent(year, month, d);
+            if (evInfo.text) {
                 let diffDays = getDaysDifferenceFromToday(year, month, d);
-                // Show ONLY upcoming events (today and future)
                 if (diffDays < 0) continue;
 
                 count++;
-                let title = tithiData[key];
-                let holidayClass = isHolidayTitle(title) ? 'holiday-card' : '';
+                let title = evInfo.text;
+                let cat = getEventCategory(title, evInfo.isRecurring);
                 let activeCardClass = (selectedDay === d) ? 'active-event-card' : '';
                 let adObj = getADDateObj(year, month, d);
                 let engMonthShort = adObj.toLocaleString('en-US', { month: 'short' });
@@ -1592,12 +1596,15 @@
                 eventsHTML += `
                     <div class="swipe-wrapper" data-day="${d}">
                         <div class="swipe-delete-bg">${deleteLabel}</div>
-                        <div class="event-card ${holidayClass} ${activeCardClass}" data-day="${d}">
+                        <div class="event-card card-${cat} ${activeCardClass}" data-day="${d}">
                             <div class="event-date-badge">
                                 <span class="event-nep-day">${formatNum(d)} ${getMonthName(month)}</span>
                                 <span class="event-sub-date">${barName} • ${engMonthShort} ${adObj.getDate()}</span>
                             </div>
-                            <div class="event-title">${escapeHTML(title)}</div>
+                            <div class="event-title">
+                                ${escapeHTML(title)}
+                                ${evInfo.isRecurring ? `<span class="yearly-tag">${yearlyBadgeText}</span>` : ''}
+                            </div>
                             <div class="event-right-meta">
                                 <span class="days-left-badge ${badge.cls}">${badge.text}</span>
                                 <span class="edit-pencil-hint">✎</span>
@@ -1630,36 +1637,22 @@
         }
     }
 
-    // Right-Swipe to Delete (ONLY in Edit Mode) + Tap Behavior
     function attachSwipeAndClickHandlers() {
         const cards = document.querySelectorAll('.event-card');
         cards.forEach(card => {
-            let startX = 0;
-            let currentX = 0;
-            let isDragging = false;
+            let startX = 0, currentX = 0, isDragging = false;
             const day = parseInt(card.getAttribute('data-day'), 10);
 
-            const onStart = (clientX) => {
-                startX = clientX;
-                currentX = 0;
-                isDragging = true;
-                card.style.transition = 'none';
-            };
-
+            const onStart = (clientX) => { startX = clientX; currentX = 0; isDragging = true; card.style.transition = 'none'; };
             const onMove = (clientX) => {
                 if (!isDragging || !isEditMode) return;
                 const diff = clientX - startX;
-                if (diff > 0) {
-                    currentX = diff;
-                    card.style.transform = `translateX(${diff}px)`;
-                }
+                if (diff > 0) { currentX = diff; card.style.transform = `translateX(${diff}px)`; }
             };
-
             const onEnd = () => {
                 if (!isDragging) return;
                 isDragging = false;
                 const threshold = Math.min(110, card.offsetWidth * 0.35);
-
                 if (isEditMode && currentX >= threshold) {
                     card.style.transition = 'transform 0.2s ease';
                     card.style.transform = 'translateX(110%)';
@@ -1667,16 +1660,13 @@
                 } else {
                     card.style.transition = 'transform 0.22s ease';
                     card.style.transform = 'translateX(0)';
-                    if (Math.abs(currentX) < 8) {
-                        handleEventCardTap(day);
-                    }
+                    if (Math.abs(currentX) < 8) handleEventCardTap(day);
                 }
             };
 
             card.addEventListener('touchstart', e => onStart(e.touches[0].clientX), { passive: true });
             card.addEventListener('touchmove', e => onMove(e.touches[0].clientX), { passive: true });
             card.addEventListener('touchend', onEnd);
-
             card.addEventListener('mousedown', e => onStart(e.clientX));
             window.addEventListener('mousemove', e => { if (isDragging) onMove(e.clientX); });
             window.addEventListener('mouseup', () => { if (isDragging) onEnd(); });
@@ -1685,35 +1675,35 @@
 
     function performSwipeDelete(day) {
         if (!isEditMode) return;
-        const key = `${currentYear}-${currentMonth}-${day}`;
-        if (!tithiData[key]) return;
+        const specKey = `${currentYear}-${currentMonth}-${day}`;
+        const recKey = `${currentMonth}-${day}`;
+        const specVal = tithiData[specKey];
+        const recVal = recurringEvents[recKey];
+        if (!specVal && !recVal) return;
 
-        lastDeletedBackup = { key, value: tithiData[key] };
-        delete tithiData[key];
-        if (selectedDay === day) {
-            selectedDay = null;
-            document.getElementById('dateInfoBanner').classList.remove('visible');
-        }
+        lastDeletedBackup = { specKey, specVal, recKey, recVal };
+        if (specVal) delete tithiData[specKey];
+        if (recVal) delete recurringEvents[recKey];
+
+        if (selectedDay === day) { selectedDay = null; document.getElementById('dateInfoBanner').classList.remove('visible'); }
         localStorage.setItem('myTithiData', JSON.stringify(tithiData));
+        localStorage.setItem('myRecurringEvents', JSON.stringify(recurringEvents));
         renderCalendar(currentYear, currentMonth);
 
+        const deletedLabel = [recVal, specVal].filter(Boolean).join(', ');
         const toast = document.getElementById('undoToast');
-        document.getElementById('undoMsg').innerText = appSettings.lang === 'en'
-            ? `Deleted "${lastDeletedBackup.value}"`
-            : `"${lastDeletedBackup.value}" हटाइयो`;
+        document.getElementById('undoMsg').innerText = appSettings.lang === 'en' ? `Deleted "${deletedLabel}"` : `"${deletedLabel}" हटाइयो`;
         toast.classList.add('show');
-
         clearTimeout(undoTimeout);
-        undoTimeout = setTimeout(() => {
-            toast.classList.remove('show');
-            lastDeletedBackup = null;
-        }, 4200);
+        undoTimeout = setTimeout(() => { toast.classList.remove('show'); lastDeletedBackup = null; }, 4200);
     }
 
     function undoDelete() {
         if (!lastDeletedBackup) return;
-        tithiData[lastDeletedBackup.key] = lastDeletedBackup.value;
+        if (lastDeletedBackup.specVal) tithiData[lastDeletedBackup.specKey] = lastDeletedBackup.specVal;
+        if (lastDeletedBackup.recVal) recurringEvents[lastDeletedBackup.recKey] = lastDeletedBackup.recVal;
         localStorage.setItem('myTithiData', JSON.stringify(tithiData));
+        localStorage.setItem('myRecurringEvents', JSON.stringify(recurringEvents));
         lastDeletedBackup = null;
         document.getElementById('undoToast').classList.remove('show');
         renderCalendar(currentYear, currentMonth);
@@ -1721,6 +1711,7 @@
 
     function openEditForDay(day) {
         const key = `${currentYear}-${currentMonth}-${day}`;
+        const recKey = `${currentMonth}-${day}`;
         selectedDay = day;
         editingKey = key;
 
@@ -1732,7 +1723,9 @@
         renderTithiChips();
         switchAddMode('single');
         document.getElementById('eventDaySelect').value = day;
-        document.getElementById('singleEventInput').value = tithiData[key] || "";
+        const evInfo = getCombinedEvent(currentYear, currentMonth, day);
+        document.getElementById('singleEventInput').value = evInfo.text || "";
+        document.getElementById('chkYearlyRecurring').checked = Boolean(recurringEvents[recKey]);
         document.getElementById('singleEventInput').focus();
     }
 
@@ -1745,6 +1738,7 @@
         if (isOpen) {
             editingKey = null;
             document.getElementById('singleEventInput').value = "";
+            document.getElementById('chkYearlyRecurring').checked = false;
             renderTithiChips();
             populateBulkYears();
             updateBulkPreview();
@@ -1776,30 +1770,19 @@
         }).join('');
     }
 
-    function selectSingleChip(label) {
-        document.getElementById('singleEventInput').value = label;
-        document.getElementById('singleEventInput').focus();
-    }
-
-    function selectBulkChip(label) {
-        document.getElementById('bulkTithiName').value = label;
-        renderTithiChips();
-        updateBulkPreview();
-    }
+    function selectSingleChip(label) { document.getElementById('singleEventInput').value = label; document.getElementById('singleEventInput').focus(); }
+    function selectBulkChip(label) { document.getElementById('bulkTithiName').value = label; renderTithiChips(); updateBulkPreview(); }
 
     function populateBulkYears() {
         const yearSelect = document.getElementById('bulkYearSelect');
-        const years = Object.keys(calendarData);
-        yearSelect.innerHTML = years.map(y =>
-            `<option value="${y}" ${parseInt(y, 10) === currentYear ? 'selected' : ''}>${formatNum(y)}</option>`
-        ).join('');
+        const years = Object.keys(calendarData).sort((a, b) => Number(a) - Number(b));
+        yearSelect.innerHTML = years.map(y => `<option value="${y}" ${parseInt(y, 10) === currentYear ? 'selected' : ''}>${formatNum(y)}</option>`).join('');
     }
 
     function parseBulkPairs(rawStr, year) {
         const normalized = normalizeDigits(rawStr);
         const tokens = normalized.split(/[,;\n\s]+/).filter(Boolean);
         const validItems = [];
-
         tokens.forEach(token => {
             const match = token.match(/^(\d{1,2})[\/\-](\d{1,2})$/);
             if (match) {
@@ -1807,10 +1790,7 @@
                 const dNum = parseInt(match[2], 10);
                 if (mNum >= 1 && mNum <= 12 && calendarData[year]) {
                     const mIdx = mNum - 1;
-                    const maxDays = calendarData[year].days[mIdx];
-                    if (dNum >= 1 && dNum <= maxDays) {
-                        validItems.push({ monthIdx: mIdx, day: dNum });
-                    }
+                    if (dNum >= 1 && dNum <= calendarData[year].days[mIdx]) validItems.push({ monthIdx: mIdx, day: dNum });
                 }
             }
         });
@@ -1822,46 +1802,35 @@
         const rawDates = document.getElementById('bulkDatesInput').value;
         const tithiName = document.getElementById('bulkTithiName').value.trim() || 'पूर्णिमा';
         const previewEl = document.getElementById('bulkPreview');
-
         const parsed = parseBulkPairs(rawDates, year);
         if (parsed.length === 0) {
-            previewEl.innerText = appSettings.lang === 'en'
-                ? 'Example: 1/15 means Baisakh 15, 2/14 means Jestha 14'
-                : 'उदाहरण: 1/15 भन्नाले वैशाख १५ गते, 2/14 भन्नाले जेठ १४ गते';
+            previewEl.innerText = appSettings.lang === 'en' ? 'Example: 1/15 means Baisakh 15' : 'उदाहरण: 1/15 भन्नाले वैशाख १५ गते';
             return;
         }
-
-        const labels = parsed.map(item => `${getMonthName(item.monthIdx)} ${formatNum(item.day)}`);
-        previewEl.innerText = `${tithiName} (${formatNum(year)}): ${labels.join(', ')}`;
+        previewEl.innerText = `${tithiName} (${formatNum(year)}): ${parsed.map(i => `${getMonthName(i.monthIdx)} ${formatNum(i.day)}`).join(', ')}`;
     }
 
     function saveSingleEvent() {
         const day = parseInt(document.getElementById('eventDaySelect').value, 10);
         const input = document.getElementById('singleEventInput');
         const text = input.value.trim();
+        const isYearly = document.getElementById('chkYearlyRecurring').checked;
+        if (!text) { input.focus(); return; }
 
-        if (!text) {
-            input.focus();
-            return;
-        }
-
-        const key = `${currentYear}-${currentMonth}-${day}`;
-        if (editingKey && editingKey !== key) {
-            delete tithiData[editingKey];
-        }
-
-        if (editingKey === key) {
-            tithiData[key] = text;
-        } else if (tithiData[key] && !tithiData[key].split(',').map(s => s.trim()).includes(text)) {
-            tithiData[key] = `${tithiData[key]}, ${text}`;
+        if (isYearly) {
+            recurringEvents[`${currentMonth}-${day}`] = text;
+            localStorage.setItem('myRecurringEvents', JSON.stringify(recurringEvents));
         } else {
-            tithiData[key] = text;
+            const key = `${currentYear}-${currentMonth}-${day}`;
+            if (editingKey && editingKey !== key) delete tithiData[editingKey];
+            if (editingKey === key) tithiData[key] = text;
+            else if (tithiData[key] && !tithiData[key].split(',').map(s => s.trim()).includes(text)) tithiData[key] = `${tithiData[key]}, ${text}`;
+            else tithiData[key] = text;
+            localStorage.setItem('myTithiData', JSON.stringify(tithiData));
         }
 
-        editingKey = null;
-        selectedDay = day;
-        input.value = "";
-        localStorage.setItem('myTithiData', JSON.stringify(tithiData));
+        editingKey = null; selectedDay = day; input.value = "";
+        document.getElementById('chkYearlyRecurring').checked = false;
         renderCalendar(currentYear, currentMonth);
         toggleAddPanel();
     }
@@ -1870,73 +1839,87 @@
         const year = parseInt(document.getElementById('bulkYearSelect').value || currentYear, 10);
         const tithiName = document.getElementById('bulkTithiName').value.trim();
         const rawDates = document.getElementById('bulkDatesInput').value;
-
-        if (!tithiName) {
-            document.getElementById('bulkTithiName').focus();
-            return;
-        }
+        if (!tithiName) { document.getElementById('bulkTithiName').focus(); return; }
 
         const parsed = parseBulkPairs(rawDates, year);
         if (parsed.length === 0) {
-            alert(appSettings.lang === 'en'
-                ? 'Please enter valid month/day pairs like 1/15, 2/14'
-                : 'कृपया सही महिना/गते लेख्नुहोस् (जस्तै: 1/15, 2/14)');
+            alert(appSettings.lang === 'en' ? 'Please enter valid month/day pairs.' : 'कृपया सही महिना/गते लेख्नुहोस्।');
             return;
         }
-
         parsed.forEach(item => {
             const key = `${year}-${item.monthIdx}-${item.day}`;
-            if (tithiData[key] && !tithiData[key].split(',').map(s => s.trim()).includes(tithiName)) {
-                tithiData[key] = `${tithiData[key]}, ${tithiName}`;
-            } else {
-                tithiData[key] = tithiName;
-            }
+            if (tithiData[key] && !tithiData[key].split(',').map(s => s.trim()).includes(tithiName)) tithiData[key] = `${tithiData[key]}, ${tithiName}`;
+            else tithiData[key] = tithiName;
         });
-
         localStorage.setItem('myTithiData', JSON.stringify(tithiData));
         document.getElementById('bulkDatesInput').value = "";
-        currentYear = year;
-        currentMonth = parsed[0].monthIdx;
-        selectedDay = parsed[0].day;
+        currentYear = year; currentMonth = parsed[0].monthIdx; selectedDay = parsed[0].day;
         renderCalendar(currentYear, currentMonth);
         toggleAddPanel();
     }
 
+    function openAddYearModal() {
+        const existingYears = Object.keys(calendarData).map(Number).sort((a, b) => a - b);
+        document.getElementById('newYearInput').value = existingYears[existingYears.length - 1] + 1;
+        document.getElementById('newYearDaysInput').value = "";
+        previewNewYearDays();
+        document.getElementById('addYearModal').classList.add('open');
+    }
+
+    function closeAddYearModal() { document.getElementById('addYearModal').classList.remove('open'); }
+
+    function parseYearDaysList(rawStr) {
+        return normalizeDigits(rawStr).split(/[\s,;/]+/).filter(Boolean).map(n => parseInt(n, 10)).filter(n => !isNaN(n) && n >= 28 && n <= 32);
+    }
+
+    function previewNewYearDays() {
+        const nums = parseYearDaysList(document.getElementById('newYearDaysInput').value);
+        const previewEl = document.getElementById('newYearPreview');
+        if (nums.length === 0) {
+            previewEl.innerText = 'उदाहरण: 31, 31, 32, 31, 31, 30, 30, 29, 30, 29, 30, 30 (जम्मा १२ वटा संख्या)';
+            return;
+        }
+        previewEl.innerText = `${formatNum(nums.length)}/12 महिना — ${nums.map((d, i) => `${getMonthName(i)}: ${formatNum(d)}`).join(' | ')}`;
+    }
+
+    function saveNewYear() {
+        const yearVal = parseInt(normalizeDigits(document.getElementById('newYearInput').value.trim()), 10);
+        const nums = parseYearDaysList(document.getElementById('newYearDaysInput').value);
+        if (!yearVal || yearVal < 2000 || yearVal > 2200 || nums.length !== 12) {
+            alert(appSettings.lang === 'en' ? 'Enter a valid BS year and 12 month lengths.' : 'कृपया सही BS वर्ष र १२ महिनाको संख्या लेख्नुहोस्।');
+            return;
+        }
+        calendarData[yearVal] = { days: nums };
+        localStorage.setItem('myCalendarYears', JSON.stringify(calendarData));
+        currentYear = yearVal; currentMonth = 0; selectedDay = null;
+        document.getElementById('dateInfoBanner').classList.remove('visible');
+        closeAddYearModal();
+        renderCalendar(currentYear, currentMonth);
+    }
+
     function changeMonth(direction) {
-        currentMonth += direction;
-        if (currentMonth > 11) { currentMonth = 0; currentYear++; }
-        else if (currentMonth < 0) { currentMonth = 11; currentYear--; }
-        selectedDay = null;
-        editingKey = null;
+        let nextM = currentMonth + direction, nextY = currentYear;
+        if (nextM > 11) { nextM = 0; nextY++; } else if (nextM < 0) { nextM = 11; nextY--; }
+        if (!calendarData[nextY]) {
+            alert(appSettings.lang === 'en' ? `Year ${nextY} not added yet.` : `वर्ष ${formatNum(nextY)} थपिएको छैन।`);
+            return;
+        }
+        currentYear = nextY; currentMonth = nextM; selectedDay = null; editingKey = null;
         document.getElementById('dateInfoBanner').classList.remove('visible');
         renderCalendar(currentYear, currentMonth);
     }
 
-    // Settings, Language & Theme Controls
-    function openSettings() {
-        document.getElementById('settingsModal').classList.add('open');
-        updateSettingsUI();
-    }
-
-    function closeSettings() {
-        document.getElementById('settingsModal').classList.remove('open');
-    }
+    function openSettings() { document.getElementById('settingsModal').classList.add('open'); updateSettingsUI(); }
+    function closeSettings() { document.getElementById('settingsModal').classList.remove('open'); }
 
     function setLanguage(lang) {
-        appSettings.lang = lang;
-        localStorage.setItem('patro_lang', lang);
-        applyLanguageStrings();
-        updateTodayDate();
-        renderCalendar(currentYear, currentMonth);
-        renderTithiChips();
-        populateBulkYears();
-        updateBulkPreview();
-        updateSettingsUI();
+        appSettings.lang = lang; localStorage.setItem('patro_lang', lang);
+        applyLanguageStrings(); updateTodayDate(); renderCalendar(currentYear, currentMonth);
+        renderTithiChips(); populateBulkYears(); updateBulkPreview(); updateSettingsUI();
     }
 
     function setTheme(theme) {
-        appSettings.theme = theme;
-        localStorage.setItem('patro_theme', theme);
+        appSettings.theme = theme; localStorage.setItem('patro_theme', theme);
         document.documentElement.setAttribute('data-theme', theme === 'light' ? '' : theme);
         updateSettingsUI();
     }
@@ -1944,7 +1927,6 @@
     function updateSettingsUI() {
         document.getElementById('langNeBtn').classList.toggle('active', appSettings.lang === 'ne');
         document.getElementById('langEnBtn').classList.toggle('active', appSettings.lang === 'en');
-
         document.getElementById('themeLightBtn').classList.toggle('active', appSettings.theme === 'light');
         document.getElementById('themeDarkBtn').classList.toggle('active', appSettings.theme === 'dark');
         document.getElementById('themeEmeraldBtn').classList.toggle('active', appSettings.theme === 'emerald');
@@ -1955,99 +1937,73 @@
         const isEn = appSettings.lang === 'en';
         document.getElementById('btnPrevMonth').innerText = isEn ? '« Prev' : '« अघिल्लो';
         document.getElementById('btnNextMonth').innerText = isEn ? 'Next »' : 'अर्को »';
+        document.getElementById('editToolbarLabel').innerText = isEn ? 'Edit Mode Active' : 'Edit मोड चालू छ';
+        document.getElementById('btnOpenAddYear').innerText = isEn ? '+ Add New Year' : '+ नयाँ वर्ष थप्नुहोस्';
         updateSwipeHintText();
-        document.getElementById('addPanelTitle').innerText = 'Add Your Event';
         document.getElementById('tabSingle').innerText = isEn ? 'Single Event' : 'एकल इभेन्ट';
         document.getElementById('tabBulk').innerText = isEn ? 'Monthly Tithi (1/15)' : 'मासिक तिथि (1/15)';
         document.getElementById('lblSelectDate').innerText = isEn ? 'Select Date' : 'गते छान्नुहोस्';
         document.getElementById('lblQuickTithi').innerText = isEn ? 'Choose Tithi / Parva (Optional)' : 'तिथि वा पर्व छान्नुहोस् (वैकल्पिक)';
         document.getElementById('lblEventName').innerText = isEn ? 'Event or Tithi Name' : 'इभेन्ट वा तिथिको नाम';
+        document.getElementById('lblYearlyRecurring').innerText = isEn ? 'Repeat every year (Auto yearly)' : 'हरेक वर्ष दोहोरिने (Auto every year)';
         document.getElementById('btnSaveSingle').innerText = isEn ? 'Save Event' : 'सेभ गर्नुहोस्';
         document.getElementById('lblBulkYear').innerText = isEn ? 'Select BS Year' : 'वर्ष छान्नुहोस् (BS Year)';
         document.getElementById('lblBulkTithi').innerText = isEn ? 'Select Tithi' : 'तिथि छान्नुहोस् (सबै तिथिहरू)';
         document.getElementById('lblBulkCustom').innerText = isEn ? 'Or type custom Tithi name' : 'वा आफैं तिथि लेख्नुहोस्';
         document.getElementById('lblBulkDates').innerText = isEn ? 'Enter Month/Day (e.g. 1/15, 2/14, 8/12)' : 'महिना/गते हाल्नुहोस् (उदाहरण: 1/15, 2/14, 8/12)';
         document.getElementById('btnSaveBulk').innerText = isEn ? 'Save Across All Months' : 'सबै महिनामा सेभ गर्नुहोस्';
-        document.getElementById('exportHelpText').innerText = isEn
-            ? 'Download standalone HTML file with all saved events to share with others.'
-            : 'तिथि परिवर्तन गरेपछि यो बटन थिचेर सेभ भएको कोड फाइल डाउनलोड गर्नुहोस्।';
+        document.getElementById('addYearModalTitle').innerText = isEn ? '📅 Add New BS Year' : '📅 नयाँ वर्ष थप्नुहोस् (Add BS Year)';
+        document.getElementById('lblNewYearNum').innerText = isEn ? 'BS Year (e.g. 2086)' : 'नयाँ BS वर्ष (जस्तै: 2086)';
+        document.getElementById('lblNewYearDays').innerText = isEn ? 'Enter 12 month lengths continuously' : 'वैशाख देखि चैतसम्म १२ महिनाको अन्तिम गते लगातार हाल्नुहोस्';
+        document.getElementById('btnSaveNewYear').innerText = isEn ? 'Save New Year' : 'नयाँ वर्ष सेभ गर्नुहोस्';
         document.getElementById('settingsTitle').innerText = isEn ? '⚙️ Settings & User Guide' : '⚙️ सेटिङ र प्रयोग गाइड';
-        document.getElementById('lblLangSetting').innerText = isEn ? 'Choose Language' : 'भाषा छान्नुहोस् (Language)';
-        document.getElementById('lblThemeSetting').innerText = isEn ? 'Choose UI Theme' : 'UI थिम छान्नुहोस् (Theme)';
-        document.getElementById('lblGuideSetting').innerText = isEn ? 'How to Use?' : 'कसरी चलाउने? (How to Use)';
         document.getElementById('btnUndo').innerText = isEn ? 'Undo' : 'फिर्ता (Undo)';
 
         document.getElementById('guideContent').innerHTML = isEn ? `
             <ul>
-                <li><strong>Today vs Selected Date:</strong> Today's date is highlighted in green, while any selected event/date is highlighted in amber/gold so they never confuse you.</li>
-                <li><strong>View Date & Countdown:</strong> Tap any event to highlight its date on the calendar and see full BS/AD details.</li>
-                <li><strong>Edit & Delete (✓ Edit):</strong> Check <strong>✓ Edit</strong> at the top header to tap an event to edit it, or swipe it right to delete.</li>
-                <li><strong>Add Event (+):</strong> Tap <strong>+</strong> below the list to add a single event or bulk monthly tithis using <code>1/15, 2/14</code> format.</li>
+                <li><strong>Unified Borders:</strong> All date boxes share the same border; events use colored pill badges (Ekadashi red, Purnima amber, Aaunsi slate, Yearly purple, Events sky).</li>
+                <li><strong>Edit Mode:</strong> Check <strong>✓ Edit</strong> to add new BS years, tap events to edit, or swipe right to delete.</li>
             </ul>
         ` : `
             <ul>
-                <li><strong>आज र रोजेको मितिको रङ:</strong> आजको मिति सधैं <strong>हरियो</strong> रङमा रहन्छ भने इभेन्ट वा गते रोज्दा त्यो मिति <strong>सुन्तला/पहेंलो</strong> रङमा छुट्टै हाइलाइट हुन्छ।</li>
-                <li><strong>सच्याउन र हटाउन (✓ Edit):</strong> माथि रहेको <strong>✓ Edit</strong> बक्समा चेकमार्क लगाएपछि मात्र इभेन्टमा ट्याप गरी सच्याउन र <strong>दायाँ स्वाइप (Right Swipe)</strong> गरी डिलिट गर्न मिल्छ।</li>
-                <li><strong>नयाँ इभेन्ट थप्न (+):</strong> तलको <strong>+</strong> बटन थिचेर एकल इभेन्ट वा <code>1/15, 2/14</code> फर्म्याटमा वर्षभरिको तिथि एकैपटक थप्नुहोस्।</li>
+                <li><strong>एउटै बोर्डर र रङ्गीन ब्याच:</strong> सबै सेलको बोर्डर एउटै छ; एकादशी (रातो), पूर्णिमा (सुन्तला), औंसी (स्लेट), वार्षिक (बैजनी) र अन्य इभेन्ट (आकाशे) उही pill डिजाइनमा देखिन्छन्।</li>
+                <li><strong>Edit मोड:</strong> <strong>✓ Edit</strong> अन गरेर नयाँ वर्ष थप्न, इभेन्ट सच्याउन वा दायाँ स्वाइप गरेर हटाउन सकिन्छ।</li>
             </ul>
         `;
     }
 
     function downloadUpdatedCode() {
-        let grid = document.getElementById('calendarGrid');
-        let eventsList = document.getElementById('eventsList');
-        let daySelect = document.getElementById('eventDaySelect');
-
-        let tempGrid = grid.innerHTML;
-        let tempEvents = eventsList.innerHTML;
-        let tempSelect = daySelect.innerHTML;
-        let tempSelectVal = daySelect.value;
-
-        grid.innerHTML = "";
-        eventsList.innerHTML = "";
-        daySelect.innerHTML = "";
+        let grid = document.getElementById('calendarGrid'), eventsList = document.getElementById('eventsList'), daySelect = document.getElementById('eventDaySelect');
+        let tempGrid = grid.innerHTML, tempEvents = eventsList.innerHTML, tempSelect = daySelect.innerHTML, tempSelectVal = daySelect.value;
+        grid.innerHTML = ""; eventsList.innerHTML = ""; daySelect.innerHTML = "";
 
         let fullHTML = "<!DOCTYPE html>\n<html lang=\"ne\">\n" + document.documentElement.innerHTML + "\n</html>";
+        fullHTML = fullHTML.replace(/\/\* DATA_START \*\/([\s\S]*?)\/\* DATA_END \*\//, "/* DATA_START */\n    let tithiData = " + JSON.stringify(tithiData, null, 4) + ";\n    /* DATA_END */");
+        fullHTML = fullHTML.replace(/\/\* CALENDAR_START \*\/([\s\S]*?)\/\* CALENDAR_END \*\//, "/* CALENDAR_START */\n    let calendarData = " + JSON.stringify(calendarData, null, 4) + ";\n    /* CALENDAR_END */");
+        fullHTML = fullHTML.replace(/\/\* RECURRING_START \*\/([\s\S]*?)\/\* RECURRING_END \*\//, "/* RECURRING_START */\n    let recurringEvents = " + JSON.stringify(recurringEvents, null, 4) + ";\n    /* RECURRING_END */");
 
-        let newDataString = "let tithiData = " + JSON.stringify(tithiData, null, 4) + ";";
-        fullHTML = fullHTML.replace(/\/\* DATA_START \*\/([\s\S]*?)\/\* DATA_END \*\//, "/* DATA_START */\n    " + newDataString + "\n    /* DATA_END */");
-
-        grid.innerHTML = tempGrid;
-        eventsList.innerHTML = tempEvents;
-        daySelect.innerHTML = tempSelect;
-        daySelect.value = tempSelectVal;
+        grid.innerHTML = tempGrid; eventsList.innerHTML = tempEvents; daySelect.innerHTML = tempSelect; daySelect.value = tempSelectVal;
 
         let blob = new Blob([fullHTML], { type: 'text/html' });
         let a = document.createElement('a');
         a.href = URL.createObjectURL(blob);
         a.download = 'MeroPatro_Updated.html';
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-
-        alert(appSettings.lang === 'en'
-            ? "Saved! 'MeroPatro_Updated.html' has been downloaded."
-            : "नयाँ तिथिहरू कोडमै सेभ भएर 'MeroPatro_Updated.html' डाउनलोड भयो!");
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
     }
 
     function startMidnightListener() {
         setInterval(() => {
             const now = new Date();
             if (lastCheckedDate !== null && now.getDate() !== lastCheckedDate) {
-                updateTodayDate();
-                renderCalendar(currentYear, currentMonth);
+                updateTodayDate(); renderCalendar(currentYear, currentMonth);
             }
         }, 10000);
     }
 
     window.onload = () => {
-        setTheme(appSettings.theme);
-        applyLanguageStrings();
-        updateTodayDate();
-        currentYear = todayY;
-        currentMonth = todayM;
-        renderCalendar(currentYear, currentMonth);
-        startMidnightListener();
+        setTheme(appSettings.theme); applyLanguageStrings(); updateTodayDate();
+        currentYear = todayY; currentMonth = todayM;
+        renderCalendar(currentYear, currentMonth); startMidnightListener();
     };
 </script>
 
